@@ -46,9 +46,11 @@ I’ll talk with the people involved and check the records with them. You’ll g
 
 ### I’m Tim Gabaree, founder of RGE Solutions.
 
-I’ve led technology and operations teams in government, healthcare, and private equity-backed businesses. As a CIO, I’ve had to explain a technology decision to the people paying for it and then make it work for the people who depend on it. I like being responsible for both.
+I’ve led technology and operations teams in government, healthcare, and private equity-backed businesses. As a chief information officer (CIO), my job is to keep the systems people rely on running and help the organization decide where to invest next.
 
-The first people I want to hear from are the ones doing the work and the ones counting on it. These two examples from my earlier leadership roles show why.
+I start by listening to the people doing the work and the people counting on it. I research the options, weigh the costs and risks, and recommend what I think will work best for the organization. I make that case to the people who’ll fund, use, and support it. We work through their concerns until we have a plan they can stand behind. Then I lead the team that puts it into practice and stay accountable for how well it works day to day.
+
+Here are two examples from my earlier leadership roles.
 
 ### Getting a $115 million federal program back on track
 
