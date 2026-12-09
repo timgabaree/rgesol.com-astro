@@ -66,7 +66,7 @@ I kept the customer in those conversations so they heard what changed directly f
 
 I was asked to help a federal organization figure out where it was losing money and what it should budget for next year. I interviewed the people making purchases, traced spending by region, and worked with financial institutions to resolve security issues. We tightened accountability for purchase cards and worked out how regions could share resources.
 
-Last year’s spending could only tell us so much. I used Python and R to forecast what each region would need, including how demand could shift as the climate changed and people moved. I built dashboards so staff could track spending during the year and see where they needed to act.
+Last year’s spending could only tell us so much. I used Python and R to forecast where demand for logistics support was likely to rise. I factored in climate migration, regional weather forecasts, recurring weather anomalies, and the risk of droughts and wildfires. That helped us decide where to position resources ahead of time and where funding would be needed most. I built dashboards so staff could track spending during the year and see where they needed to act.
 
 The plan identified **$25 million in projected savings over three years**. It also gave the budget team a way to build and explain its annual requests to Congress.
 
