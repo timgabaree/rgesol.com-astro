@@ -873,6 +873,21 @@ textarea:focus-visible {
   align-items: center;
 }
 
+.founder-banner .founder-card {
+  max-width: none;
+  margin: 0;
+}
+
+.founder-banner .founder-copy {
+  max-width: 65ch;
+}
+
+@media (min-width: 721px) {
+  .founder-banner .founder-card-with-photo {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+  }
+}
+
 .founder-photo-wrap {
   display: flex;
   justify-content: center;
@@ -1941,6 +1956,19 @@ textarea:focus-visible {
 
   .founder-photo {
     max-width: 400px;
+  }
+
+  .founder-banner .founder-card {
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .founder-banner .founder-photo-wrap {
+    order: 0;
+  }
+
+  .founder-banner .founder-photo {
+    max-width: 224px;
   }
 
   .service-card,
