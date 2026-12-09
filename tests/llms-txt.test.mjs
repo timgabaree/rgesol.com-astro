@@ -9,7 +9,7 @@ test('llms.txt is concise, structured, and site-specific', () => {
   assert.match(text, /^> .+/m);
   assert.match(text, /^## Services$/m);
   assert.match(text, /\[Contact RGE Solutions\]\(https:\/\/rgesol\.com\/contact\)/);
-  assert.match(text, /projected savings identified, not realized savings/);
+  assert.match(text, /projected savings over three years/);
   assert.doesNotMatch(text, /ai-train\s*=\s*yes/i);
   assert.ok(text.length < 6000);
 });

@@ -9,19 +9,20 @@ const source = file => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
 test('home identifies projected savings and attributes results to Tim leadership experience', async () => {
   const home = parse(await source('src/pages/index.astro'));
   const proof = home.querySelector('#proof');
-  assert.match(proof.textContent, /Selected leadership experience/);
-  assert.match(proof.textContent, /Tim Gabaree’s technology leadership roles/);
-  const savings = proof.querySelector('.metric');
-  assert.equal(savings.querySelector('strong').textContent.trim(), '$25M');
-  assert.match(savings.textContent, /Projected savings identified through modernization, analytics, and financial controls/);
-  assert.match(proof.textContent, /\$115M/);
-  assert.match(proof.textContent, /100\+/);
+  assert.match(home.querySelector('#home').textContent, /I’m Tim Gabaree/);
+  assert.match(proof.textContent, /Two examples from my leadership work/);
+  assert.match(proof.textContent, /\$25 million in projected savings over three years/);
+  assert.match(proof.textContent, /\$115 million federal program/);
+  assert.ok(proof.querySelector('a[href="/about#program-recovery"]'));
+  assert.ok(proof.querySelector('a[href="/about#spending"]'));
+  assert.match(home.querySelector('#approach').textContent, /short written brief/);
 });
 
 test('About is complete and all three search descriptions match structured page descriptions', async () => {
   const about = await source('src/pages/about.astro');
-  assert.match(about, /Practical advice\. Hands-on help\./);
-  assert.match(about, /Led by Tim Gabaree/);
+  assert.match(about, /I’m Tim Gabaree, founder of RGE Solutions/);
+  assert.match(about, /earlier leadership roles/);
+  assert.match(about, /\$25 million in projected savings over three years/);
   assert.doesNotMatch(about, /currently being prepared|In the meantime/);
   const metadata = JSON.parse(await source('src/data/page-meta.json'));
   for (const name of ['index', 'about', 'contact']) {
@@ -35,15 +36,14 @@ test('About is complete and all three search descriptions match structured page 
   }
 });
 
-test('contact topic IDs remain stable while labels match services and outgoing email', async () => {
+test('only name, email and message are required, and optional topic labels match outgoing email', async () => {
   const contact = parse(await source('src/pages/contact.astro'));
-  const home = parse(await source('src/pages/index.astro'));
-  const options = contact.querySelectorAll('select[name="topic"] option').filter(option => option.getAttribute('value'));
+  const options = contact.querySelectorAll('select[name="topic"] option');
+  assert.deepEqual(contact.querySelectorAll('[required]').map(field => field.getAttribute('name')), ['name', 'email', 'message']);
   assert.deepEqual(options.map(option => option.getAttribute('value')), [
-    'technology-operating-model', 'infrastructure-cloud-modernization', 'cybersecurity-compliance-readiness',
-    'vendor-spend-rationalization', 'ai-data-automation-advisory', 'program-recovery-execution-support', 'executive-advisory', 'other',
+    '', 'technology-operating-model', 'infrastructure-cloud-modernization', 'cybersecurity-compliance-readiness',
+    'vendor-spend-rationalization', 'ai-data-automation-advisory', 'program-recovery-execution-support', 'service-launch', 'executive-advisory', 'other',
   ]);
   for (const option of options) assert.equal(option.textContent.trim(), TOPICS[option.getAttribute('value')]);
-  assert.deepEqual(home.querySelectorAll('.service-card h3').map(node => node.textContent.trim()), options.slice(0, 6).map(node => node.textContent.trim()));
   assert.match(contact.textContent, /timgabaree@rgesol\.com/);
 });

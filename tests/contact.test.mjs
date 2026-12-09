@@ -191,6 +191,25 @@ test('provider path uses fixed recipient and reply-to; failure is not a success'
   assert.equal(await sendMail(valid, env), false);
 });
 
+test('blank and omitted topics format as general inquiries, and a service launch uses its label', async (t) => {
+  const env = environment({ CONTACT_MODE: 'resend', RESEND_API_KEY: 'test-key', CONTACT_FROM: 'sender@example.invalid', CONTACT_TO: 'owner@example.invalid' });
+  const payloads = [];
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    payloads.push(JSON.parse(options.body));
+    return Response.json({ id: 'synthetic-only' });
+  });
+  for (const [topic, label] of [[undefined, 'General inquiry'], ['', 'General inquiry'], ['service-launch', 'Launching a service']]) {
+    const fields = new URLSearchParams(valid);
+    if (topic === undefined) fields.delete('topic');
+    else fields.set('topic', topic);
+    const { data, status } = validateForm(fields);
+    assert.equal(status, undefined);
+    assert.equal(await sendMail(data, env), true);
+    assert.equal(payloads.at(-1).subject, '[STAGING] Website inquiry: ' + label);
+    assert.ok(payloads.at(-1).text.split('\n').includes('Topic: ' + label));
+  }
+});
+
 test('real success produces one conversion only, including concurrent reads', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => Response.json({ id: 'synthetic-message-id' }));
   const env = environment({ CONTACT_MODE: 'resend', RESEND_API_KEY: 'test-key', CONTACT_FROM: 'sender@example.invalid', CONTACT_TO: 'owner@example.invalid' });

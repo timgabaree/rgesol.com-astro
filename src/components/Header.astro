@@ -28,59 +28,19 @@
       class="site-nav"
       aria-label="Primary">
       <ul class="site-nav-list">
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}
-            >
-            Home
-          </a>
-        </li>
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/#work"
-            >
-            Work
-          </a>
-        </li>
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/#services"
-            >
-            Services
-          </a>
-        </li>
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/#approach"
-            >
-            Approach
-          </a>
-        </li>
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/#proof"
-            >Experience
-          </a>
-        </li>
-        <li class="site-nav-item">
-          <a
-            class="site-nav-link"
-            href="/contact"
-            >
-            Contact
-          </a>
-        </li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Home</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/#services">Where I can help</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/#proof">Examples</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/#approach">How to start</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/about" aria-current={Astro.url.pathname === "/about" ? "page" : undefined}>About</a></li>
+        <li class="site-nav-item mobile-contact"><a class="site-nav-link" href="/contact" aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}>Talk with Tim</a></li>
       </ul>
     </nav>
     <a
       class="site-header-cta"
+      aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
       href="/contact">
-      Let’s Talk
+      Talk with Tim
     </a>
   </div>
 </header>

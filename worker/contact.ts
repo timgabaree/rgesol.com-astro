@@ -17,12 +17,14 @@ export interface Env {
 }
 
 export const TOPICS: Record<string, string> = {
+  "": "General inquiry",
   "technology-operating-model": "Technology Teams & Operations",
   "infrastructure-cloud-modernization": "Infrastructure & Cloud",
   "cybersecurity-compliance-readiness": "Cybersecurity & Compliance",
   "vendor-spend-rationalization": "Vendors & Technology Costs",
   "ai-data-automation-advisory": "AI, Data & Automation",
   "program-recovery-execution-support": "Program Recovery & Delivery",
+  "service-launch": "Launching a service",
   "executive-advisory": "Executive Advisory",
   "other": "Other"
 };
@@ -45,7 +47,7 @@ export function validateForm(form: URLSearchParams): { status?: string; data: Re
     }
     data[key] = value;
   }
-  if (['name', 'email', 'topic', 'message'].some((key) => !data[key])) {
+  if (['name', 'email', 'message'].some((key) => !data[key])) {
     return { status: 'missing', data };
   }
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email)) {

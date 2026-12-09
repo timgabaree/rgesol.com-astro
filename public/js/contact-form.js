@@ -33,7 +33,7 @@
     paragraph.className = 'contact-form-status-message';
     paragraph.textContent = message;
     status.appendChild(paragraph);
-    form.setAttribute('aria-describedby', 'contact-form-status contact-required-fields');
+    form.setAttribute('aria-describedby', 'contact-form-status');
   }
 
   const requestedStatus = new URLSearchParams(window.location.search).get('status');

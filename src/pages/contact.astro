@@ -5,197 +5,75 @@ import Layout from '../layouts/Layout.astro';
 <main id="main-content">
   <section class="contact-page-hero">
     <div class="contact-page-heading">
-      <p class="eyebrow">
-        Let’s Talk
-      </p>
-      <h1>
-        Let’s talk about the challenge in front of you.
-      </h1>
-      <p class="contact-page-lede">
-        Tell us what you need to improve and where you could use help. We will review your message and get back to you.
-      </p>
+      <h1>What are you working through?</h1>
+      <p class="contact-page-lede">A few lines are enough. Tell me what’s happening, who it affects, and whether there’s a decision or deadline coming up. I’ll read your note and get back to you. If it makes sense to talk, we’ll set up a time and start with the question you need answered.</p>
+      <div class="contact-actions contact-shortcuts">
+        <a href="mailto:timgabaree@rgesol.com">Email me directly at timgabaree@rgesol.com</a>
+        <a href="tel:+15712100586">Call me at 571-210-0586</a>
+      </div>
     </div>
   </section>
   <section class="section contact-form-section">
     <div class="contact-page-grid">
       <div class="contact-form-card">
         <div class="contact-form-intro">
-          <p class="section-kicker">
-            Your Inquiry
-          </p>
-          <h2>
-            How can RGE Solutions help?
-          </h2>
-          <p>
-            Send us a message using the form below. Fields marked with an asterisk are required.
-          </p>
+          <h2>Send me a note</h2>
         </div>
-        <form
-          class="contact-form"
-          action="/contact-submit"
-          method="post"
-          accept-charset="UTF-8"
-                    aria-describedby="contact-required-fields"
-          >
-          <input
-            type="hidden"
-            name="csrf_token" id="csrf_token" value="" />
-          <p
-            id="contact-required-fields"
-            class="visually-hidden">
-            Fields marked with an asterisk are required.
-          </p>
-          <div
-            class="form-honeypot"
-            aria-hidden="true">
-            <label for="website">
-              Leave this field empty
-            </label>
-            <input
-              type="text"
-              id="website"
-              name="website"
-              tabindex="-1"
-              autocomplete="off" />
+        <form class="contact-form" action="/contact-submit" method="post" accept-charset="UTF-8">
+          <input type="hidden" name="csrf_token" id="csrf_token" value="" />
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
           </div>
           <div class="form-grid">
             <div class="form-field">
-              <label for="name">
-                Name
-                <span aria-hidden="true">*</span>
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                autocomplete="name"
-                maxlength="100"
-                required
-                aria-required="true" />
+              <label for="name">Your name (required)</label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required />
             </div>
             <div class="form-field">
-              <label for="organization">
-                Organization
-              </label>
-              <input
-                type="text"
-                id="organization"
-                name="organization"
-                autocomplete="organization"
-                maxlength="150" />
-            </div>
-            <div class="form-field">
-              <label for="email">
-                Email
-                <span aria-hidden="true">*</span>
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                inputmode="email"
-                maxlength="254"
-                required
-                aria-required="true" />
-            </div>
-            <div class="form-field">
-              <label for="phone">
-                Phone
-              </label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                autocomplete="tel"
-                inputmode="tel"
-                maxlength="40" />
+              <label for="email">Your email (required)</label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required />
             </div>
             <div class="form-field form-field-full">
-              <label for="topic">
-                What would you like to discuss?
-                <span aria-hidden="true">*</span>
-              </label>
-              <select
-                id="topic"
-                name="topic"
-                required
-                aria-required="true">
-                <option
-                  value=""
-                  selected
-                  disabled>
-                  Select a topic
-                </option>
-                <option value="technology-operating-model">
-                  Technology Teams &amp; Operations                </option>
-                <option value="infrastructure-cloud-modernization">
-                  Infrastructure &amp; Cloud                </option>
-                <option value="cybersecurity-compliance-readiness">
-                  Cybersecurity &amp; Compliance                </option>
-                <option value="vendor-spend-rationalization">
-                  Vendors &amp; Technology Costs                </option>
-                <option value="ai-data-automation-advisory">
-                  AI, Data &amp; Automation                </option>
-                <option value="program-recovery-execution-support">
-                  Program Recovery &amp; Delivery                </option>
-                <option value="executive-advisory">
-                  Executive Advisory                </option>
-                <option value="other">
-                  Other                </option>
+              <label for="message">What’s happening? (required)</label>
+              <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+            </div>
+            <div class="form-field">
+              <label for="organization">Organization (optional)</label>
+              <input type="text" id="organization" name="organization" autocomplete="organization" maxlength="150" />
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40" />
+            </div>
+            <div class="form-field form-field-full">
+              <label for="topic">Topic (optional)</label>
+              <select id="topic" name="topic">
+                <option value="">General inquiry</option>
+                <option value="technology-operating-model">Technology Teams &amp; Operations</option>
+                <option value="infrastructure-cloud-modernization">Infrastructure &amp; Cloud</option>
+                <option value="cybersecurity-compliance-readiness">Cybersecurity &amp; Compliance</option>
+                <option value="vendor-spend-rationalization">Vendors &amp; Technology Costs</option>
+                <option value="ai-data-automation-advisory">AI, Data &amp; Automation</option>
+                <option value="program-recovery-execution-support">Program Recovery &amp; Delivery</option>
+                <option value="service-launch">Launching a service</option>
+                <option value="executive-advisory">Executive Advisory</option>
+                <option value="other">Other</option>
               </select>
-            </div>
-            <div class="form-field form-field-full">
-              <label for="message">
-                Tell us about your challenge
-                <span aria-hidden="true">*</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows="8"
-                maxlength="5000"
-                required
-                aria-required="true"
-                placeholder="Briefly describe your organization, priorities, timeline, and the challenge you are working through."></textarea>
             </div>
           </div>
           <div class="form-submit-area">
-            <button
-              type="submit"
-              class="button primary contact-submit-button">
-              Send Your Message
-            </button>
+            <button type="submit" class="button primary contact-submit-button">Send my note</button>
             <p class="form-privacy-note">
-              By submitting this form, you agree that RGE Solutions may use
-              the information provided to respond to your inquiry. Please do
-              not submit confidential or highly sensitive information.
-              <a
-                href="/privacy"
-                target="_blank"
-                rel="noopener noreferrer">
-                View the Privacy Policy.
-                <span class="visually-hidden">
-                  Opens in a new tab.
-                </span>
-              </a>
+              I’ll use what you share to respond to your inquiry. Please leave out confidential details.
+              <a href="/privacy">Read the privacy policy.</a>
             </p>
           </div>
-        <noscript><p>JavaScript is needed for the secure form. You can email <a href="mailto:timgabaree@rgesol.com">timgabaree@rgesol.com</a> instead.</p></noscript>
-</form>
+          <noscript><p>JavaScript is needed for the secure form. You can email <a href="mailto:timgabaree@rgesol.com">timgabaree@rgesol.com</a> instead.</p></noscript>
+        </form>
       </div>
-      <aside
-        class="contact-direct-card"
-        aria-labelledby="direct-contact-heading">
-        <p class="section-kicker">
-          Direct Contact
-        </p>
-        <h2 id="direct-contact-heading">
-          Prefer another way to connect?
-        </h2>
-        <p class="contact-direct-intro">
-          Reach RGE Solutions directly by email, phone, or LinkedIn.
-        </p>
+      <aside class="contact-direct-card" aria-labelledby="direct-contact-heading">
+        <h2 id="direct-contact-heading">Direct contact</h2>
         <div class="contact-direct-links">
           <a
             href="mailto:timgabaree@rgesol.com"
@@ -206,7 +84,7 @@ import Layout from '../layouts/Layout.astro';
               ✉
             </span>
             <span>
-              <small>Email</small>
+              <small>Email me directly</small>
               timgabaree@rgesol.com            </span>
           </a>
           <a
@@ -218,8 +96,8 @@ import Layout from '../layouts/Layout.astro';
               ☎
             </span>
             <span>
-              <small>Phone</small>
-              571.210.0586            </span>
+              <small>Call me</small>
+              571-210-0586            </span>
           </a>
           <a
             href="https://www.linkedin.com/company/rgesolutions"

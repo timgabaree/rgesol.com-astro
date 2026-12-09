@@ -267,6 +267,12 @@ textarea:focus-visible {
   padding: 0;
 }
 
+@media (min-width: 921px) {
+  .site-nav-item.mobile-contact {
+    display: none;
+  }
+}
+
 .site-nav-link,
 .site-nav-link:visited {
   display: inline-flex;
@@ -878,8 +884,95 @@ textarea:focus-visible {
   margin: 0;
 }
 
-.founder-banner .founder-copy {
-  max-width: 65ch;
+.founder-banner h1 {
+  max-width: 23ch;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.03;
+}
+
+.founder-copy .brand-banner {
+  margin: 0 0 1.25rem;
+  color: var(--accent-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.founder-copy .founder-intro {
+  max-width: 62ch;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+.situation-section,
+.focused-review,
+.case-stories {
+  padding-top: 1rem;
+}
+
+.situation-section h2,
+.case-story h2 {
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.situation-section .service-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+}
+
+.situation-section .service-card {
+  min-height: 0;
+}
+
+.situation-section .service-card h3 {
+  margin-top: 0;
+}
+
+.story-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.review-copy,
+.case-story {
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.review-copy h3 {
+  margin: 1rem 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.review-copy p,
+.case-story p {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.case-stories {
+  max-width: 944px;
+}
+
+.case-story {
+  margin-bottom: 1.75rem;
+}
+
+.case-story p:last-child {
+  margin-bottom: 0;
+}
+
+.contact-shortcuts {
+  margin-top: 1.5rem;
+  gap: 0.75rem 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 721px) {

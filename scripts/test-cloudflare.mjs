@@ -59,14 +59,14 @@ try {
   check(token.test_mode, true, 'dry-run flag');
   assert.match(token.csrf_token, /^[a-f0-9]{64}$/); checks++;
   const headers = { Origin: base, Cookie: cookie, 'Content-Type': 'application/x-www-form-urlencoded' };
-  const form = { csrf_token: token.csrf_token, name: 'Staging Test', email: 'test@example.invalid', topic: 'other', message: 'Synthetic test only', website: '' };
+  const form = { csrf_token: token.csrf_token, name: 'Staging Test', email: 'test@example.invalid', message: 'Synthetic test only', website: '' };
   const submit = (fields = {}, extraHeaders = {}) => request('/contact-submit', {
     method: 'POST', headers: { ...headers, ...extraHeaders }, body: new URLSearchParams({ ...form, ...fields }),
   });
   check((await submit({}, { Origin: 'https://attacker.invalid' })).headers.get('Location'), '/contact?status=invalid', 'cross origin submit');
   check((await submit({ csrf_token: 'a'.repeat(64) })).headers.get('Location'), '/contact?status=security-error', 'bad CSRF');
   check((await submit({ name: '' })).headers.get('Location'), '/contact?status=missing', 'required fields');
-  check((await submit()).headers.get('Location'), '/contact?status=test-success', 'real runtime no-email submission');
+  check((await submit()).headers.get('Location'), '/contact?status=test-success', 'dry-run inquiry with no topic');
   check((await submit()).headers.get('Location'), '/contact?status=security-error', 'token replay');
   const conversion = await request('/contact-conversion?submitted=1', { method: 'POST', headers });
   check((await conversion.json()).converted, false, 'dry run never records conversion');

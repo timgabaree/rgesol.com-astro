@@ -1,373 +1,69 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ContactActions from '../components/ContactActions.astro';
 ---
 <Layout page="index">
-<main id="main-content">
-  <section
-    id="home"
-    class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          Really Good Engineering Solutions
-        </p>
-        <h1>
-          Practical technology advice. Help getting it done.
-        </h1>
-        <p class="hero-lede">
-          RGE Solutions helps leaders and teams solve technology problems, improve operations, and make better spending decisions. When you’re taking a service to market, we help you decide which customers to serve first and what your team needs to deliver for them.
-        </p>
-        <div class="hero-actions">
-          <a
-            href="/contact"
-            class="button primary">
-            Let’s Talk
-          </a>
-          <a
-            href="#services"
-            class="button secondary">
-            View Services
-          </a>
+  <main id="main-content">
+    <section id="home" class="section founder-banner">
+      <div class="founder-card founder-card-with-photo">
+        <div class="founder-copy">
+          <p class="brand-banner">RGE Solutions</p>
+          <h1>Get a stalled program moving. Find out where the money is going.</h1>
+          <p class="founder-intro">I’m Tim Gabaree. Call me when a customer is waiting on something your team promised, costs keep climbing and nobody can explain why, or you need a second set of eyes before a big decision. I’ll talk with the people doing the work, find out what’s getting in their way, and roll up my sleeves to help fix it.</p>
+          <ContactActions />
         </div>
+        <img class="founder-photo" src="/media/profile-pic-tim-gabaree-900x1200.webp"
+          alt="Tim Gabaree, founder of RGE Solutions" width="900" height="1200"
+          loading="eager" fetchpriority="high" decoding="async" />
       </div>
-      <div class="hero-panel">
-  <article class="signal-card large">
-    <img
-      src="/media/signal-engineering-clarity-822x500.webp"
-      alt=""
-      width="822"
-      height="500"
-      loading="eager" fetchpriority="high"
-      decoding="async" />
-    <div class="signal-content">
-      <span class="signal-label">
-        Focus
-      </span>
-      <strong>
-        A practical plan
-      </strong>
-      <p>
-        Bring systems, security, data, vendors, and teams together in a plan people can put to work.
-      </p>
-    </div>
-  </article>
-  <div class="mini-card">
-    <img
-      src="/media/signal-cloud-and-infrastructure-400x400.webp"
-      alt=""
-      width="400"
-      height="400"
-      loading="lazy"
-      decoding="async" />
-    <span>
-      Cloud and infrastructure
-    </span>
-  </div>
-  <div class="mini-card">
-    <img
-      src="/media/signal-cybersecurity-and-risk-400x400.webp"
-      alt=""
-      width="400"
-      height="400"
-      loading="lazy"
-      decoding="async" />
-    <span>
-      Cybersecurity and risk
-    </span>
-  </div>
-  <div class="mini-card">
-    <img
-      src="/media/signal-vendor-and-spend-control-400x400.webp"
-      alt=""
-      width="400"
-      height="400"
-      loading="lazy"
-      decoding="async" />
-    <span>
-      Vendor and spend control
-    </span>
-  </div>
-  <div class="mini-card">
-    <img
-      src="/media/signal-ai-and-data-readiness-400x400.webp"
-      alt=""
-      width="400"
-      height="400"
-      loading="lazy"
-      decoding="async" />
-    <span>
-      AI and data readiness
-    </span>
-  </div>
-</div>
-    </div>
-  </section>
-  <section class="section founder-section founder-banner">
-    <div class="founder-card founder-card-with-photo">
-      <div class="founder-copy">
-        <div class="founder-label">
-          Founder-led technology consulting
-        </div>
-        <h2>
-          Led by Tim Gabaree
-        </h2>
-        <p>
-          Tim is a CIO and technology executive who brings people, technology, and business priorities together. He helps organizations improve operations, manage risk, control technology spending, and get difficult programs moving again.
-        </p>
-        <a
-          href="https://timgabaree.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-link">
-          Learn more about Tim Gabaree
-          <span class="visually-hidden">
-            — opens in a new tab
-          </span>
-        </a>
+    </section>
+
+    <section id="work" class="section situation-section" aria-labelledby="services">
+      <h2 id="services">Where I can help</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <h3>A program is missing commitments.</h3>
+          <p>I’ll sit down with your team and the customer, trace where delivery breaks down, and help them agree on who owns the next steps. Then we’ll work through those steps together.</p>
+        </article>
+        <article class="service-card">
+          <h3>Spending keeps going up.</h3>
+          <p>I’ll follow the money through invoices, contracts, and actual use. You’ll see what you’re paying for, what the business still needs, and where you have room to cut or share costs.</p>
+        </article>
+        <article class="service-card">
+          <h3>You’re getting ready to launch a service.</h3>
+          <p>Which customers should you serve first? What happens after the sale? I’ll work through those questions with sales, operations, and support so the people making the promise and the people delivering it agree on what it takes.</p>
+        </article>
+        <article class="service-card">
+          <h3>You’re bringing businesses together or making a technology investment.</h3>
+          <p>If you’re combining teams, moving systems to the cloud, or considering AI, I’ll help you weigh cost, security, and what your people can support. We’ll identify what needs to change and what already works well enough to keep.</p>
+        </article>
       </div>
-      <div class="founder-photo-wrap">
-        <img
-          class="founder-photo"
-          src="/media/profile-pic-tim-gabaree-900x1200.webp"
-          alt="Tim Gabaree, founder of RGE Solutions"
-          width="900"
-          height="1200"
-          loading="lazy"
-          decoding="async" />
+    </section>
+
+    <section id="proof" class="section situation-section" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">Two examples from my leadership work</h2>
+      <div class="service-grid">
+        <article class="service-card">
+          <h3>Getting a $115 million federal program back on track.</h3>
+          <p>The customer and our delivery teams needed to be able to count on each other again. We worked through the problems together, restored dependable delivery, and I stayed on to help run the program.</p>
+          <a class="story-link" href="/about#program-recovery">Read the program recovery story</a>
+        </article>
+        <article class="service-card">
+          <h3>Finding $25 million in projected savings over three years.</h3>
+          <p>I traced where money was going, helped regions find ways to share resources, and built dashboards people could use to manage spending and prepare the next budget.</p>
+          <a class="story-link" href="/about#spending">Read the spending story</a>
+        </article>
       </div>
-    </div>
-  </section>
-  <section
-    id="proof"
-    class="section proof-section">
-    <div class="proof-card intro-proof">
-      <p class="section-kicker">
-        Selected leadership experience
-      </p>
-      <h2>
-        Experience from Tim Gabaree’s technology leadership roles.
-      </h2>
-    </div>
-    <div class="proof-card metric">
-      <strong>
-        $25M
-      </strong>
-      <p>
-        Projected savings identified through modernization, analytics, and financial controls.
-      </p>
-    </div>
-    <div class="proof-card metric">
-      <strong>
-        $115M
-      </strong>
-      <p>
-        At-risk federal program stabilized by restoring delivery and improving operations.
-      </p>
-    </div>
-    <div class="proof-card metric">
-      <strong>
-        100+
-      </strong>
-      <p>
-        Sites supported through cloud, infrastructure, cybersecurity, and day-to-day technology operations.
-      </p>
-    </div>
-  </section>
-  <section
-    id="work"
-    class="section split-section">
-    <div>
-      <p class="section-kicker">
-        What RGE does
-      </p>
-      <h2>
-        Turn technology plans into working improvements.
-      </h2>
-    </div>
-    <div class="text-stack">
-      <p>
-        We look at systems, teams, vendors, costs, and risks. For a go-to-market plan, that includes how a customer moves from the first sales conversation into onboarding and support.
-      </p>
-      <p>
-        Then we help leaders decide what to change and support the work—from improving systems and security to bringing businesses together or getting a troubled program back on track.
-      </p>
-    </div>
-  </section>
-  <section
-    id="services"
-    class="section service-section">
-    <div class="section-heading">
-      <p class="section-kicker">
-        Services
-      </p>
-      <h2>
-        Help with the technology decisions and problems facing your business.
-      </h2>
-    </div>
-    <div class="service-grid">
-      <article class="service-card">
-        <span aria-hidden="true">
-          01
-        </span>
-        <h3>
-          Technology Teams &amp; Operations
-        </h3>
-        <p>
-          Clarify responsibilities, improve how work gets done, and give teams the support they need.
-        </p>
-      </article>
-      <article class="service-card">
-        <span aria-hidden="true">
-          02
-        </span>
-        <h3>
-          Infrastructure &amp; Cloud
-        </h3>
-        <p>
-          Make systems more reliable, address outdated technology, and choose the right mix of cloud and on-site systems for the business.
-        </p>
-      </article>
-      <article class="service-card">
-        <span aria-hidden="true">
-          03
-        </span>
-        <h3>
-          Cybersecurity &amp; Compliance
-        </h3>
-        <p>
-          Understand security risks, improve safeguards, and help teams prepare for applicable requirements such as NIST, CMMC, HIPAA, HITECH, and PCI DSS.
-        </p>
-      </article>
-      <article class="service-card">
-        <span aria-hidden="true">
-          04
-        </span>
-        <h3>
-          Vendors &amp; Technology Costs
-        </h3>
-        <p>
-          Find duplicate tools, unused services, and contracts that no longer meet the organization’s needs. Make spending and renewals easier to manage.
-        </p>
-      </article>
-      <article class="service-card">
-        <span aria-hidden="true">
-          05
-        </span>
-        <h3>
-          AI, Data &amp; Automation
-        </h3>
-        <p>
-          Identify useful applications for AI and automation. Check whether the data, systems, safeguards, and working practices are ready to support them.
-        </p>
-      </article>
-      <article class="service-card">
-        <span aria-hidden="true">
-          06
-        </span>
-        <h3>
-          Program Recovery &amp; Delivery
-        </h3>
-        <p>
-          Get stalled programs moving with clear priorities, named responsibilities, and regular progress reviews.
-        </p>
-      </article>
-    </div>
-  </section>
-  <section
-    id="approach"
-    class="section approach-section">
-    <div class="section-heading narrow">
-      <p class="section-kicker">
-        Approach
-      </p>
-      <h2>
-        Understand the problem. Make a plan. Follow through.
-      </h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div
-          class="timeline-dot"
-          aria-hidden="true">
-        </div>
-        <h3>
-          Understand the problem
-        </h3>
-        <p>
-          Listen to the people doing the work, review the systems, and check the facts.
-        </p>
+    </section>
+
+    <section id="approach" class="section focused-review">
+      <div class="review-copy">
+        <h2>Start with one decision</h2>
+        <h3>A focused review of your program or spending</h3>
+        <p>Bring me one decision you need to make and whatever you already have. A project plan, a few invoices, or a customer commitment that keeps slipping is enough to start the conversation. We’ll agree on the question and the scope before the work begins.</p>
+        <p>I’ll talk with the people involved and check the records with them. You’ll get a short written brief you can take to your team. It will lay out what I found, your options, the tradeoffs, and what I’d do first. If you want help carrying it out, I can stay and work alongside the people responsible.</p>
+        <div id="contact"><ContactActions /></div>
       </div>
-      <div class="timeline-item">
-        <div
-          class="timeline-dot"
-          aria-hidden="true">
-        </div>
-        <h3>
-          Set priorities
-        </h3>
-        <p>
-          Agree on what matters most: reliable service, manageable risks, sensible spending, and progress on the work.
-        </p>
-      </div>
-      <div class="timeline-item">
-        <div
-          class="timeline-dot"
-          aria-hidden="true">
-        </div>
-        <h3>
-          Make a plan
-        </h3>
-        <p>
-          Define the work, the cost, and who is responsible. Make sure the plan is realistic for the people carrying it out.
-        </p>
-      </div>
-      <div class="timeline-item">
-        <div
-          class="timeline-dot"
-          aria-hidden="true">
-        </div>
-        <h3>
-          Put it into practice
-        </h3>
-        <p>
-          Help teams carry out the plan, track progress, hold vendors accountable, and address problems as they arise.
-        </p>
-      </div>
-    </div>
-  </section>
-  <section
-    id="contact"
-    class="section contact-section">
-    <div class="contact-box">
-      <div>
-        <p class="section-kicker">
-          Contact
-        </p>
-        <h2>
-          Let’s talk about your technology challenge.
-        </h2>
-        <p>
-          Tell us what you need to improve, what is getting in the way, and where you could use help.
-        </p>
-      </div>
-      <div class="contact-actions">
-        <a
-          href="/contact"
-          class="button primary">
-          Let’s Talk
-        </a>
-        <a
-          href="https://www.linkedin.com/company/rgesolutions"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button secondary">
-          LinkedIn
-          <span class="visually-hidden">
-            — opens in a new tab
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 </Layout>
