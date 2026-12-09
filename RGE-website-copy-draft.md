@@ -56,7 +56,9 @@ Delivery had become unreliable. When something went wrong, we’d get stuck on w
 
 When I made a mistake, I told the team what I’d gotten wrong and what I was doing to put it right. When someone else made a mistake, I helped them work through it one on one. Each of us owned our part of the fix and followed through. As a team, we looked at what had allowed the problem to happen and changed how we worked to keep it from happening again.
 
-We agreed on who owned decisions in the business and in IT, and how we’d check the work. We identified the technical debt putting delivery at risk and built a plan to move toward zero trust. Over lunch, people from different parts of the program taught each other what worked. They went back and taught their own teams.
+We agreed on who owned decisions in the business and in IT, and how we’d check the work. We identified the technical debt putting delivery at risk and built a plan to move toward zero trust.
+
+I set up and led regular brown bag sessions to cross-train staff. People learned how other teams did their work, then brought those skills back to teach their own teammates. The sessions caught on, and we expanded them as more staff wanted to join. Getting a teammate up to speed became something people took responsibility for as part of their everyday work.
 
 I kept the customer in those conversations so they heard what changed directly from the people doing the work. People took pride in solving problems together. We got delivery back on track, and I stayed on to help run the program day to day.
 
