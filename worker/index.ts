@@ -1,5 +1,6 @@
 import {queueTraffic} from './geo-traffic.ts';
 import { handleContact } from './contact.ts';
+import { runContactProbe } from './contact-probe.ts';
 import type { Env } from './contact.ts';
 import { persistMailIssue } from './monitoring.ts';
 export { ContactState } from './state.ts';
@@ -107,6 +108,10 @@ async function route(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
+  async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    const outcome = await runContactProbe(controller.scheduledTime, env);
+    if (outcome === 'send-failed') throw new Error('Scheduled contact probe was not accepted');
+  },
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     try { const response=secure(await route(request, env), request, env); queueTraffic(request,response,env,ctx); return response; }
     catch {
