@@ -19,7 +19,7 @@
     "build:staging": "PUBLIC_SITE_ENV=staging npm run build",
     "build:production": "PUBLIC_SITE_ENV=production npm run build",
     "preview": "wrangler dev --ip 127.0.0.1 --port 8788 --var ENVIRONMENT:local --var CONTACT_MODE:dry-run",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --import ./tests/cloudflare-worker-test-shim.mjs --test tests/*.test.mjs",
     "test:integration": "node scripts/test-cloudflare.mjs",
     "test:site": "node scripts/verify-site.mjs",
     "deploy:staging": "npm run check && npm test && npm run build:staging && npm run test:integration && wrangler deploy"
