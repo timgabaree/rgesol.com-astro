@@ -1,4 +1,5 @@
 ---
+import NorthlineSkyline from '../components/NorthlineSkyline.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout page="websites">
@@ -7,36 +8,41 @@ import Layout from '../layouts/Layout.astro';
       <div>
         <p class="rg-label">Websites &amp; online presence</p>
         <h1>Give your customers a clear next step.</h1>
-        <p class="rg-intro">I use AI to turn an idea into a working website you can try early. Then we refine the message, design and path to a sale together. You know your customers. I bring the technology and experience to get you to market.</p>
+        <p class="rg-intro">I use AI to build a working first draft of your site. Then we walk through it together, from the first headline to the inquiry in your inbox. You bring your knowledge of your customers. I handle the design, development and launch.</p>
         <div class="rg-actions"><a class="rg-primary" href="/contact?topic=websites" data-event="website_inquiry">Discuss your website</a><a href="#deliverables">What’s included</a></div>
       </div>
-      <div class="rg-demo">
-        <p class="rg-label">Try a prototype</p>
-        <p>What should a visitor do first?</p>
-        <div class="rg-switch" role="group" aria-label="Example website goal">
-          <button type="button" data-goal="visit" aria-pressed="true">Book a visit</button>
-          <button type="button" data-goal="quote" aria-pressed="false">Request a quote</button>
-        </div>
-        <figure>
-          <div class="rg-mock">
-            <div class="rg-mast"><span>Northline</span> Building Care</div>
-            <svg viewBox="0 0 320 160" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
-              <circle cx="222" cy="67" r="53" fill="#f6ba68"/>
-              <path d="M0 154V123H79V109H129V85H181V159Z" fill="#a4c8bc"/>
-              <path d="M116 160V78L192 48V160M220 160V24L264 2V160" fill="#386e72"/>
-              <path d="M192 48L213 67V160H192M264 2L320 38V160H264" fill="#21445a"/>
-              {Array.from({length:8},(_,i)=><path d={'M227 '+(31+i*15)+'l30 -13 M273 '+(22+i*15)+'l42 26'} stroke="#b6dcd5" stroke-width="3"/>)}
-              {Array.from({length:6},(_,i)=><path d={'M122 '+(89+i*13)+'l63 -25'} stroke="#d3e6db" stroke-width="3"/>)}
-              <path d="M0 160V151L320 140V160Z" fill="#17374b"/>
-            </svg>
-            <div class="rg-copy" aria-live="polite">
-              <strong id="mock-header">Walk the building with us.</strong>
-              <span id="mock-body">Pick a time for a site visit. Show us what needs attention.</span>
-              <span class="rg-mock-action" id="mock-action">Choose a time</span>
-            </div>
+      <aside class="rg-demo" aria-label="Sample website">
+        <p class="rg-label">Working demo</p>
+        <h2>Explore a sample website</h2>
+        <p class="rg-demo-intro">Step into a customer’s shoes. Try booking a walkthrough or pricing a cleaning plan for a fictional office.</p>
+        <a href="/website-demo" class="rg-mock" data-event="website_demo_open">
+          <div class="rg-mast"><span>Northline</span> Building Care</div>
+          <NorthlineSkyline />
+          <div class="rg-copy">
+            <strong>Office cleaning that fits your hours.</strong>
+            <span class="rg-mock-action">Open demo site <span aria-hidden="true">→</span></span>
           </div>
-          <figcaption>Fictional property service. Change the goal to compare two homepage drafts.</figcaption>
-        </figure>
+        </a>
+      </aside>
+    </section>
+    <section class="rg-projects" id="examples">
+      <h2>What can we build?</h2>
+      <div class="rg-trio">
+        <article>
+          <h3>A service landing page</h3>
+          <p>Show visitors what’s included and let them take the next step. In the Northline demo, a property manager can choose a time for a walkthrough.</p>
+          <a href="/website-demo#visit" data-event="website_demo_visit">Try the booking flow</a>
+        </article>
+        <article>
+          <h3>A website refresh</h3>
+          <p>Turn a generic “Contact us” page into a guided inquiry. See how a few questions about an office produce a cleaning estimate before anyone calls.</p>
+          <a href="/website-demo#quote" data-event="website_demo_quote">Try the quote flow</a>
+        </article>
+        <article>
+          <h3>A decision calculator</h3>
+          <p>Help buyers compare options using their own numbers. RGE’s IT cost calculator shows how staffing, coverage and transition costs affect a three-year budget.</p>
+          <a href="/msp-cost-calculator?from=websites" data-event="website_calculator_example">Explore the IT cost calculator</a>
+        </article>
       </div>
     </section>
     <section id="deliverables" class="rg-band">
@@ -47,9 +53,12 @@ import Layout from '../layouts/Layout.astro';
         <div><h3>A launch you can measure</h3><p>I’ll prepare the domain, search listings, social previews, accessible navigation, forms and privacy choices. We’ll agree on what counts as a real inquiry and how to track it.</p></div>
       </div>
     </section>
-    <section class="rg-twocol">
-      <div><h2>What can we build?</h2><p>A landing page for a new service. A refresh for a business that has outgrown its website. A calculator that helps customers decide whether to call.</p><a href="/msp-cost-calculator">Try RGE’s IT cost calculator</a></div>
-      <div><h2>Start with one customer.</h2><p>Tell me who you hope will find you, what you’d like them to do and when you want to launch. I’ll recommend a scope and quote before work begins.</p><a href="/contact?topic=websites" data-event="website_inquiry">Tell me about your project</a></div>
+    <section class="rg-project-start">
+      <div>
+        <h2>What should your visitors be able to do?</h2>
+        <p>Tell me who you want to reach, what you want them to do and when you’d like to launch. I’ll recommend a scope and quote before work begins.</p>
+      </div>
+      <a class="rg-primary" href="/contact?topic=websites" data-event="website_inquiry">Tell me about your project</a>
     </section>
   </main>
   <script is:inline src="/js/rge-tools.js" defer></script>

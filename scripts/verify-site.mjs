@@ -3,7 +3,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {parse} from 'node-html-parser';
 
 const root=new URL('../dist-production/',import.meta.url);
-const routes=['/','/about','/websites','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
+const routes=['/','/about','/websites','/website-demo','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
 const documents=new Map();
 let checks=0;
 for(const route of routes){

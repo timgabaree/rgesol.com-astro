@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
 
 const pages = [
-  { route: '/websites', modified: '2026-12-12', images: [] },
-  { route: '/msp-cost-calculator', modified: '2026-12-12', images: [] },
-  { route: '/msp-renewal-kit', modified: '2026-12-12', images: ['msp-example.webp'] },
+  { route: '/websites', modified: '2026-12-13', images: [] },
+  { route: '/msp-cost-calculator', modified: '2026-12-13', images: [] },
+  { route: '/msp-renewal-kit', modified: '2026-12-13', images: ['msp-example.webp'] },
   { route: '/msp-renewal-guide', modified: '2026-12-12', images: [] },
 
   { route: '/', modified: '2026-12-12', images: ['profile-pic-tim-gabaree-900x1200.webp'] },

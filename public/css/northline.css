@@ -1,0 +1,89 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --forest: #124c47;
+  --ink: #14303d;
+  --mist: #e8f3ed;
+  --paper: #fdfcf7;
+  --edge: #b9ccc5;
+  --sun: #fac479;
+}
+body { margin: 0; color: var(--ink); background: var(--paper); font: 17px/1.55 system-ui,sans-serif }
+.wrap { width: min(1140px, 90%); margin-inline: auto }
+a { color: inherit; font-weight: 650; text-underline-offset: .24em }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible, .times input:focus-visible + span { outline: 3px solid #b34915; outline-offset: 4px }
+.demo-bar { position: sticky; top: 0; z-index: 2; background: var(--ink); color: white; font-size: .85rem }
+.demo-bar .wrap, header, nav, .actions, footer .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.6rem;
+}
+.demo-bar .wrap { padding-block: .75rem }
+.demo-bar a, footer a { color: var(--sun) }
+header { padding-block: 1.35rem }
+.name { color: var(--forest); text-decoration: none; font-size: 1.12rem; letter-spacing: -.04em }
+.name span { color: var(--ink); font-size: 1.35rem; font-weight: 850 }
+nav a { font-size: .95rem; text-decoration: none }
+nav a:hover { text-decoration: underline }
+.button {
+  display: inline-block; padding: .86rem 1.18rem; border-radius: 8px; border: 0; text-decoration: none;
+  color: white; background: var(--forest); font: inherit; font-weight: 680; cursor: pointer; line-height: 1.35;
+}
+.button:hover { background: #206a60; text-decoration: none }
+.hero { background: var(--mist); overflow: hidden }
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end }
+.hero .wrap > div { padding-block: clamp(3rem,6vw,5.5rem); position:relative; z-index: 1 }
+.hero svg { width: 132%; margin-left: -12% }
+.eyebrow { margin: 0 0 1rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 750; color: var(--forest) }
+h1, h2 { margin: 0; font: 500 clamp(2rem,3vw,2.9rem)/1.1 Georgia,serif; letter-spacing: -.045em; text-wrap: balance }
+h1 { font-size: clamp(3rem,5.6vw,5.1rem); line-height: 1.02 }
+.hero p:not(.eyebrow) { max-width: 29rem; font-size: 1.14rem; margin: 1.4rem 0 2rem }
+.actions { justify-content: flex-start; font-size: .97rem }
+section, main { scroll-margin-top: 5rem }
+#services { padding-block: clamp(2.5rem,5vw,4.4rem) }
+.services { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; margin-top: 2rem }
+.services > div { border-top: 2px solid var(--edge); padding-top: 1rem }
+h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em }
+.services p { margin: .4rem 0 0; color: #425b64 }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-bottom: clamp(3rem,6vw,5rem) }
+.tools section { padding: clamp(1.4rem,3vw,2.5rem); background: white; border: 1px solid var(--edge); border-radius: 16px; min-width: 0 }
+.tools section:target { border-color: var(--forest); box-shadow: 0 0 0 2px var(--forest) }
+.tools h2 { font-size: clamp(1.95rem,2.6vw,2.45rem) }
+label, legend { display: block; font-size: .94rem; font-weight: 680; padding: 0; margin: 1.25rem 0 .45rem }
+input, select { font: inherit; color: inherit; background: white; max-width: 100% }
+input[type=number], select { width: 100%; border: 1px solid #819b95; padding: .7rem; border-radius: 7px }
+input[aria-invalid] { border-color: #ab411b }
+small, .fine { font-size: .87rem; color: #465e65; margin: .9rem 0 }
+.estimate, #confirmation { background: var(--mist); padding: 1.3rem; margin-top: 1.5rem; border-radius: 9px }
+.estimate strong { color: var(--forest); display: block; font-size: clamp(1.5rem,2.6vw,2rem); letter-spacing: -.04em }
+.estimate span { font-size: .92rem }
+.next { display: inline-block; margin-top: .4rem; color: var(--forest) }
+fieldset { border: 0; padding: 0; margin: 1.4rem 0 1.75rem; min-width: 0 }
+.times { display: flex; flex-wrap: wrap; gap: .5rem }
+.times label { flex: 1 0 auto; position: relative; margin: 0; cursor: pointer }
+.times input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+.times span { display: block; text-align: center; border: 1px solid #819b95; border-radius: 8px; padding: .75rem .55rem }
+.times input:checked + span { color: white; background: var(--forest); border-color: var(--forest) }
+footer { background: var(--ink); color: white; padding: 3rem 0 }
+footer .eyebrow { color: #9bd6ca }
+footer h2 { max-width: 28rem; font-size: 2rem }
+footer .button { color: var(--ink); background: var(--sun) }
+footer .button:hover { background: #ffdaaa }
+@media (max-width: 900px) {
+  .hero .wrap, .tools { grid-template-columns: 1fr }
+  .hero .wrap > div { padding-bottom: 1.2rem }
+  .hero svg { justify-self: end; width: min(90%,480px); margin: 0 -8% 0 0 }
+  .services { grid-template-columns: 1fr; gap: 1.1rem }
+  .demo-bar .wrap { gap: .25rem 1rem }
+  section, main { scroll-margin-top: 7.5rem }
+}
+@media (max-width: 620px) {
+  .demo-bar { font-size: .78rem }
+  nav { width: 100%; gap: .4rem; font-size: .9rem }
+  nav .button { padding: .65rem .8rem }
+  .wrap { width: calc(100% - 2rem) }
+  .tools section { padding: 1.2rem }
+  h1 { font-size: clamp(2.5rem,10vw,3.8rem) }
+  .hero .wrap > div { padding-top: 2.2rem }
+  #services { padding-block: 2.4rem }
+  footer .wrap { gap: 1.8rem }
+}

@@ -1,0 +1,119 @@
+---
+import NorthlineSkyline from '../components/NorthlineSkyline.astro';
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northline Building Care | Interactive website demo by RGE Solutions</title>
+    <meta name="description" content="Explore RGE’s sample cleaning service website. Estimate a cleaning plan and try scheduling a walkthrough with sample availability." />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/css/northline.css" />
+    <script is:inline src="/js/northline.js" defer></script>
+  </head>
+  <body>
+    <div class="demo-bar">
+      <div class="wrap">
+        <a href="/websites#examples">← Back to RGE websites</a>
+        <span>Interactive demo · Fictional business · Sample prices and appointments</span>
+      </div>
+    </div>
+    <header class="wrap">
+      <a class="name" href="#home"><span>Northline</span> Building Care</a>
+      <nav aria-label="Northline demo">
+        <a href="#services">Services</a>
+        <a href="#quote">Pricing</a>
+        <a class="button" href="#visit">Book a visit</a>
+      </nav>
+    </header>
+    <main id="home">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Commercial cleaning</p>
+            <h1>Office cleaning that fits your hours.</h1>
+            <p>From the front desk to the break room, choose the spaces we clean and how often we visit.</p>
+            <div class="actions">
+              <a class="button" href="#quote">Estimate my monthly cost</a>
+              <a href="#visit">Schedule a walkthrough →</a>
+            </div>
+          </div>
+          <NorthlineSkyline />
+        </div>
+      </div>
+      <section id="services" class="wrap">
+        <h2>What’s included on every visit</h2>
+        <div class="services">
+          <div><h3>Workspaces</h3><p>Empty bins, dust clear surfaces and vacuum carpets before the team arrives.</p></div>
+          <div><h3>Shared spaces</h3><p>Wipe tables and counters, clean sinks and mop kitchen and restroom floors.</p></div>
+          <div><h3>Entries and halls</h3><p>Clean door glass, wipe handles and sweep high-traffic areas.</p></div>
+        </div>
+      </section>
+      <noscript><p class="wrap">Enable JavaScript to try the sample estimate and booking tools.</p></noscript>
+      <div class="tools wrap" id="tools" hidden>
+        <section id="quote">
+          <p class="eyebrow">Sample pricing</p>
+          <h2>Build a cleaning plan</h2>
+          <label for="space">Office size in square feet</label>
+          <input id="space" type="number" min="500" max="100000" step="1" value="5000" inputmode="numeric" aria-describedby="size-hint" />
+          <small id="size-hint">Enter 500 to 100,000 square feet.</small>
+          <label for="frequency">Cleaning schedule</label>
+          <select id="frequency">
+            <option value="1">Once a week</option>
+            <option value="3" selected>Three times a week</option>
+            <option value="5">Every weekday</option>
+          </select>
+          <div class="estimate" aria-live="polite" aria-atomic="true">
+            <strong id="cost"></strong>
+            <span id="math"></span>
+          </div>
+          <p class="fine">This example uses 3¢ per square foot per visit, with a $75 minimum. Monthly averages use 52 weeks a year.</p>
+          <a class="next" href="#visit">Choose a walkthrough time →</a>
+        </section>
+        <section id="visit">
+          <p class="eyebrow">Sample calendar</p>
+          <h2>Book a walkthrough</h2>
+          <p>Choose a 30-minute visit to review entrances, busy areas and after-hours access.</p>
+          <div id="picker">
+            <label for="day">Available days</label>
+            <select id="day"></select>
+            <fieldset>
+              <legend>Start time (Central)</legend>
+              <div class="times">
+                {['9:00 AM', '1:00 PM', '3:30 PM'].map((time, index) =>
+                  <label for={'time-' + index}>
+                    <input id={'time-' + index} type="radio" name="time" value={time} checked={index === 0} />
+                    <span>{time}</span>
+                  </label>
+                )}
+              </div>
+            </fieldset>
+            <button class="button" type="button" id="confirm">Preview booking confirmation</button>
+            <p class="fine">This demo stays in your browser. No appointment or email is sent.</p>
+          </div>
+          <div id="confirmation" hidden>
+            <h3 tabindex="-1" id="confirmation-title">Sample visit confirmed</h3>
+            <p id="selection"></p>
+            <p id="plan"></p>
+            <p class="fine">In a live website, your customer could receive a calendar invitation here. This is a preview only.</p>
+            <button type="button" class="button" id="edit">Change the time</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Built by RGE Solutions</p>
+          <h2>What could your customers do online?</h2>
+        </div>
+        <div class="actions">
+          <a class="button" href="/contact?topic=websites">Discuss your website</a>
+          <a href="/websites#examples">See more examples</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

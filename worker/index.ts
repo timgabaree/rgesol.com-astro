@@ -16,7 +16,7 @@ export class ContactProbe extends WorkerEntrypoint<Env> {
   }
 }
 
-const pages = 'about|contact|privacy|sitemap|thank-you|websites|msp-cost-calculator|msp-renewal-kit|msp-renewal-guide';
+const pages = 'about|contact|privacy|sitemap|thank-you|websites|website-demo|msp-cost-calculator|msp-renewal-kit|msp-renewal-guide';
 const legacyPage = new RegExp(`^/(${pages})(?:/index)?\\.(?:php|html)$`, 'i');
 const trailingPage = new RegExp(`^/(${pages})/$`, 'i');
 const csp = "default-src 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
