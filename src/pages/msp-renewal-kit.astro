@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout page="msp-renewal-kit">
+  <main id="main-content" class="rge-tools">
+    <section class="rg-hero rg-pair">
+      <div>
+        <p class="rg-label">IT leadership playbooks</p>
+        <h1>MSP Renewal Decision Kit</h1>
+        <p class="rg-intro">Give leadership a recommendation they can act on. Compare support costs, document staffing gaps and plan who takes over each responsibility if you change providers or bring work in-house.</p>
+        <div class="rg-price"><strong>$49</strong> USD · One purchase · 11-page fillable PDF</div>
+        <div class="rg-actions">
+          <a id="purchase" class="rg-primary" data-event="msp_checkout_start" hidden>Buy the kit for $49</a>
+          <button class="rg-primary" id="paypal" type="button" data-event="msp_paypal_start" hidden>Pay with PayPal</button>
+          <a id="kit-question" class="rg-primary" href="/contact?topic=kit" data-event="msp_inquiry">Ask about the kit</a>
+          <a href="/downloads/MSP-Renewal-Example.pdf" data-event="msp_example_download">Free example (PDF)</a>
+        </div>
+        <p class="rg-note" id="kit-status" role="status">Online ordering is closed. You can review the free example now.</p>
+      </div>
+      <a class="rg-cover" href="/downloads/MSP-Renewal-Example.pdf" data-event="msp_example_download" aria-label="Open the worked example PDF">
+        <img src="/media/msp-example.webp" alt="Sample three-year IT support cost comparison and recommendation" width="612" height="792" />
+        <span>Preview the worked example</span>
+      </a>
+    </section>
+    <section class="rg-band">
+      <h2>One renewal, from quote to handover</h2>
+      <div class="rg-trio">
+        <div><h3>Compare equivalent service</h3><p>Record notice dates, normalize quotes and assign coverage for nights, leave and escalations. Mark what’s missing before you accept a price.</p></div>
+        <div><h3>Make the case</h3><p>Use the cost worksheet, payback exercise and executive memo to explain the recommendation and what would change it.</p></div>
+        <div><h3>Prepare for day one</h3><p>Set a transition schedule, verify the handover and agree who can delay the switch. Check outcomes again after 30 and 90 days.</p></div>
+      </div>
+    </section>
+    <section class="rg-twocol">
+      <div><h2>Run the numbers first</h2><p>Use the free browser calculator to do the math. The PDF accepts typed entries and check marks. It does not calculate totals. Save a copy in a PDF reader that supports forms.</p><a href="/msp-cost-calculator">Open the free calculator</a></div>
+      <div><h2>Order and use</h2><p>The price covers internal use at one organization. Please keep the original kit within your organization. Consulting is separate. For delivery issues, duplicate purchases or refund requests, contact RGE with your order reference.</p><a href="/contact?topic=kit">Contact RGE about an order</a></div>
+    </section>
+  </main>
+  <script is:inline src="/js/rge-tools.js" defer></script>
+</Layout>

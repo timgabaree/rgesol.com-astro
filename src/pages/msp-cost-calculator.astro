@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+const models = ['Renew','Shared','In-house'];
+const costs = [
+ ['Provider fees', 'Annual contract, add-ons and project fees.', 264000,144000,0],
+ ['Staff and benefits', 'Annual payroll, benefits and retained managers.',24000,96000,225000],
+ ['Tools and extra coverage','Annual licenses, specialist support and nights.',12000,30000,30000],
+ ['Transition costs','One-time exit, recruiting and overlap costs.',0,36000,98000]
+] as const;
+---
+<Layout page="msp-cost-calculator">
+  <main id="main-content" class="rge-tools">
+    <div class="rg-hero rg-narrow">
+      <p class="rg-label">Free MSP cost calculator</p>
+      <h1>Renew, share support or bring IT in-house?</h1>
+      <p class="rg-intro">Compare a managed service provider (MSP) with a shared team and a fully internal team over three years. Your figures stay in this browser.</p>
+    </div>
+    <noscript><p>Enable JavaScript for live estimates, or <a href="/msp-renewal-guide">use the worked example</a>.</p></noscript>
+    <section class="rg-calc" id="calculator" aria-label="Three-year comparison" hidden>
+      <div class="rg-sheet">
+        <div class="rg-line"><h2>Costs in US dollars</h2><span id="mode" class="rg-badge">Example figures</span></div>
+        <p>Match services and hours across all three options. Use 0 for costs that don’t apply.</p>
+        <table>
+          <thead><tr><th scope="col">Cost</th>{models.map(name=><th scope="col">{name}</th>)}</tr></thead>
+          <tbody>
+            {costs.map(([title,detail,...values],r)=><tr>
+              <th scope="row">{title}<small>{detail}</small></th>
+              {values.map((value,j)=><td><label for={'msp-'+r+'-'+j}>{models[j]}<span class="visually-hidden"> {title}</span></label>
+                <input id={'msp-'+r+'-'+j} data-cell={r+'-'+j} type="text" inputmode="decimal" value={value.toLocaleString('en-US')} autocomplete="off" maxlength="20" spellcheck="false" />
+              </td>)}
+            </tr>)}
+          </tbody>
+        </table>
+        <div class="rg-actions"><button class="rg-plain" id="example" type="button">Restore example</button><button class="rg-plain" id="clear" type="button">Clear figures</button></div>
+        <p class="rg-warning" id="invalid" role="status" hidden>Enter a nonnegative amount in each field, up to $999,999,999.99. Include at most two decimal places.</p>
+      </div>
+      <div class="rg-results">
+        <p class="rg-label">Total cost over 36 months</p>
+        <div id="output" aria-live="polite" aria-atomic="true">
+          <h2 id="winning"></h2>
+          <p id="delta"></p>
+          {models.map((name,i)=><div class="rg-result" data-result={i}>
+            <div class="rg-line"><strong>{name}</strong><strong data-sum></strong></div>
+            <div class="rg-track" aria-hidden="true"><div></div></div>
+            <div class="rg-annual"></div>
+          </div>)}
+          <p id="sensitivity"></p>
+        </div>
+        <p id="waiting" hidden>Complete the costs for all three options to see the comparison.</p>
+        <button class="rg-primary" id="print" type="button">Print or save as PDF</button>
+      </div>
+    </section>
+    <section class="rg-twocol">
+      <div><h2>What the estimate includes</h2>
+      <p>Each total adds three years of recurring costs and one transition expense. Costs stay flat. Payback measures how long recurring savings take to recover extra upfront cost against renewal. The estimate excludes inflation, financing and changes in demand.</p>
+      <a href="/msp-renewal-guide">See how a coverage gap can change the result</a></div>
+      <div><h2>Take the decision to leadership</h2><p>Use the fillable decision kit to document staffing gaps, brief leadership and plan the handover.</p><a href="/msp-renewal-kit" data-event="msp_kit_view_intent">Explore the $49 decision kit</a></div>
+    </section>
+  </main>
+  <script is:inline src="/js/rge-tools.js" defer></script>
+  <script is:inline src="/js/msp-calculator.js" defer></script>
+</Layout>

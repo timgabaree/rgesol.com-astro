@@ -29,7 +29,11 @@
     "/about",
     "/contact",
     "/privacy",
-    "/sitemap"
+    "/sitemap",
+    "/websites",
+    "/msp-cost-calculator",
+    "/msp-renewal-kit",
+    "/msp-renewal-guide"
   ],
   "repository": "rgesol.com-astro",
   "account": "7459bd2037d71d23fd030e3542b9df61"

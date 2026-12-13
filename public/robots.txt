@@ -4,4 +4,7 @@ Disallow: /thank-you
 Disallow: /contact-token
 Disallow: /contact-submit
 Disallow: /contact-conversion
+Disallow: /msp-order
+Disallow: /msp-paypal-
+Disallow: /msp-checkout
 Sitemap: https://rgesol.com/sitemap.xml

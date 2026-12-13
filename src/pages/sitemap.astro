@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const pages=[['/','Home'],['/about','About RGE Solutions'],['/contact','Contact'],['/privacy','Privacy policy']];
+const pages=[['/','Home'],['/about','About RGE Solutions'],['/websites','Websites & Online Presence'],['/msp-cost-calculator','MSP Cost Calculator'],['/msp-renewal-kit','MSP Renewal Decision Kit'],['/msp-renewal-guide','MSP Renewal Guide'],['/contact','Contact'],['/privacy','Privacy policy']];
 const images=[
  ['rgesolutions-logo-1200x1200-transparent.webp','RGE Solutions logo'],
  ['rgesolutions-og-descriptive-1200x630.webp','RGE Solutions technology advisory and execution'],
@@ -16,7 +16,7 @@ const images=[
  <main id="main-content" class="section">
   <h1>Sitemap</h1><p>Explore RGE Solutions pages and media.</p>
   <h2>Pages</h2><ul>{pages.map(([href,label])=><li><a href={href}>{label}</a></li>)}</ul>
-  <h2>Downloads</h2><p><a href="/rgesolutions.vcf">Save RGE Solutions contact information</a></p>
+  <h2>Downloads</h2><p><a href="/downloads/MSP-Renewal-Example.pdf">MSP renewal example (PDF)</a></p><p><a href="/rgesolutions.vcf">Save RGE Solutions contact information</a></p>
   <h2>Images</h2><div class="sitemap-gallery">{images.map(([file,label])=>
    <a href={'/media/'+file}><img src={'/media/'+file} alt="" width="240" height="180" loading="lazy"/><span>{label}</span></a>
   )}</div>

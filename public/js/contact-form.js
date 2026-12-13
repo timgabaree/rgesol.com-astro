@@ -5,6 +5,16 @@
     return;
   }
 
+  const topic = new URLSearchParams(location.search).get('topic');
+  const subject = form.querySelector('#topic');
+  const message = form.querySelector('#message');
+  if (subject && message && (topic === 'websites' || topic === 'kit')) {
+    if (!subject.value) subject.value = topic === 'websites' ? 'service-launch' : 'vendor-spend-rationalization';
+    const label = form.querySelector('label[for="message"]');
+    if (label) label.textContent = topic === 'websites' ? 'Tell me about your website project (required)' : 'Your MSP kit question (required)';
+    message.placeholder = topic === 'websites' ? 'Who are you trying to reach, what should visitors do and when would you like to launch?' : 'What would you like to know about the MSP kit? Please leave out payment and contract details.';
+  }
+
   const tokenField = form.querySelector('#csrf_token');
   const submitButton = form.querySelector('button[type="submit"]');
   const statusMessages = {

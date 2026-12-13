@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout page="websites">
+  <main id="main-content" class="rge-tools">
+    <section class="rg-hero rg-pair">
+      <div>
+        <p class="rg-label">Websites &amp; online presence</p>
+        <h1>Give your customers a clear next step.</h1>
+        <p class="rg-intro">I use AI to turn an idea into a working website you can try early. Then we refine the message, design and path to a sale together. You know your customers. I bring the technology and experience to get you to market.</p>
+        <div class="rg-actions"><a class="rg-primary" href="/contact?topic=websites" data-event="website_inquiry">Discuss your website</a><a href="#deliverables">What’s included</a></div>
+      </div>
+      <div class="rg-demo">
+        <p class="rg-label">Try a prototype</p>
+        <p>What should a visitor do first?</p>
+        <div class="rg-switch" role="group" aria-label="Example website goal">
+          <button type="button" data-goal="visit" aria-pressed="true">Book a visit</button>
+          <button type="button" data-goal="quote" aria-pressed="false">Request a quote</button>
+        </div>
+        <figure>
+          <div class="rg-mock">
+            <div class="rg-mast"><span>Northline</span> Building Care</div>
+            <svg viewBox="0 0 320 160" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
+              <circle cx="222" cy="67" r="53" fill="#f6ba68"/>
+              <path d="M0 154V123H79V109H129V85H181V159Z" fill="#a4c8bc"/>
+              <path d="M116 160V78L192 48V160M220 160V24L264 2V160" fill="#386e72"/>
+              <path d="M192 48L213 67V160H192M264 2L320 38V160H264" fill="#21445a"/>
+              {Array.from({length:8},(_,i)=><path d={'M227 '+(31+i*15)+'l30 -13 M273 '+(22+i*15)+'l42 26'} stroke="#b6dcd5" stroke-width="3"/>)}
+              {Array.from({length:6},(_,i)=><path d={'M122 '+(89+i*13)+'l63 -25'} stroke="#d3e6db" stroke-width="3"/>)}
+              <path d="M0 160V151L320 140V160Z" fill="#17374b"/>
+            </svg>
+            <div class="rg-copy" aria-live="polite">
+              <strong id="mock-header">Walk the building with us.</strong>
+              <span id="mock-body">Pick a time for a site visit. Show us what needs attention.</span>
+              <span class="rg-mock-action" id="mock-action">Choose a time</span>
+            </div>
+          </div>
+          <figcaption>Fictional property service. Change the goal to compare two homepage drafts.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="deliverables" class="rg-band">
+      <h2>From the first conversation to launch</h2>
+      <div class="rg-trio">
+        <div><h3>A working first draft</h3><p>Bring your current site or a rough idea. We’ll choose the audience and action that matter most. I’ll build a clickable prototype so you can see how the site feels on a phone or computer.</p></div>
+        <div><h3>A human review</h3><p>We’ll check every claim against what you deliver, make the language sound like you and walk through the inquiry process with the person who will answer it.</p></div>
+        <div><h3>A launch you can measure</h3><p>I’ll prepare the domain, search listings, social previews, accessible navigation, forms and privacy choices. We’ll agree on what counts as a real inquiry and how to track it.</p></div>
+      </div>
+    </section>
+    <section class="rg-twocol">
+      <div><h2>What can we build?</h2><p>A landing page for a new service. A refresh for a business that has outgrown its website. A calculator that helps customers decide whether to call.</p><a href="/msp-cost-calculator">Try RGE’s IT cost calculator</a></div>
+      <div><h2>Start with one customer.</h2><p>Tell me who you hope will find you, what you’d like them to do and when you want to launch. I’ll recommend a scope and quote before work begins.</p><a href="/contact?topic=websites" data-event="website_inquiry">Tell me about your project</a></div>
+    </section>
+  </main>
+  <script is:inline src="/js/rge-tools.js" defer></script>
+</Layout>

@@ -1,12 +1,17 @@
 import type { APIRoute } from 'astro';
 
 const pages = [
-  { route: '/', modified: '2026-12-09', images: ['profile-pic-tim-gabaree-900x1200.webp'] },
-  { route: '/about', modified: '2026-12-09', images: [] },
-  { route: '/contact', modified: '2026-12-09', images: [] },
-  { route: '/privacy', modified: '2026-10-28', images: [] },
+  { route: '/websites', modified: '2026-12-12', images: [] },
+  { route: '/msp-cost-calculator', modified: '2026-12-12', images: [] },
+  { route: '/msp-renewal-kit', modified: '2026-12-12', images: ['msp-example.webp'] },
+  { route: '/msp-renewal-guide', modified: '2026-12-12', images: [] },
+
+  { route: '/', modified: '2026-12-12', images: ['profile-pic-tim-gabaree-900x1200.webp'] },
+  { route: '/about', modified: '2026-12-12', images: [] },
+  { route: '/contact', modified: '2026-12-12', images: [] },
+  { route: '/privacy', modified: '2026-12-12', images: [] },
   {
-    route: '/sitemap', modified: '2026-10-28',
+    route: '/sitemap', modified: '2026-12-12',
     images: [
       'rgesolutions-logo-1200x1200-transparent.webp', 'rgesolutions-og-descriptive-1200x630.webp',
       'signal-engineering-clarity-822x500.webp', 'signal-cloud-and-infrastructure-400x400.webp',

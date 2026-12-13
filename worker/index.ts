@@ -1,5 +1,7 @@
 import { WorkerEntrypoint } from 'cloudflare:workers';
 import {queueTraffic} from './geo-traffic.ts';
+import { startPayPal, paypalEvent } from './msp-paypal.ts';
+import { checkout, fulfill } from './msp-orders.ts';
 import { handleContact } from './contact.ts';
 import { runContactProbe } from './contact-probe.ts';
 import type { Env } from './contact.ts';
@@ -14,7 +16,7 @@ export class ContactProbe extends WorkerEntrypoint<Env> {
   }
 }
 
-const pages = 'about|contact|privacy|sitemap|thank-you';
+const pages = 'about|contact|privacy|sitemap|thank-you|websites|msp-cost-calculator|msp-renewal-kit|msp-renewal-guide';
 const legacyPage = new RegExp(`^/(${pages})(?:/index)?\\.(?:php|html)$`, 'i');
 const trailingPage = new RegExp(`^/(${pages})/$`, 'i');
 const csp = "default-src 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
@@ -89,6 +91,13 @@ function secure(response: Response, request: Request, env: Env): Response {
 }
 
 async function route(request: Request, env: Env): Promise<Response> {
+  // Sandbox payment callbacks use signature authentication. All staging pages keep Basic auth.
+  const target = new URL(request.url);
+  if (env.ENVIRONMENT === 'staging' && target.protocol === 'https:' &&
+      request.method === 'POST') {
+    if (target.pathname === '/msp-order') return fulfill(request,env);
+    if (target.pathname === '/msp-paypal-event') return paypalEvent(request,env);
+  }
   const blocked = await authorize(request, env);
   if (blocked) return blocked;
   const url = new URL(request.url);
@@ -100,6 +109,14 @@ async function route(request: Request, env: Env): Promise<Response> {
     return new Response('Not found', { status: 404 });
   }
 
+  if (path === '/msp-paypal-start') return startPayPal(request,env);
+  if (path === '/msp-paypal-event') return paypalEvent(request,env);
+  if (path === '/msp-paypal-return' && request.method === 'GET') {
+    // Strip PayPal identifiers before loading any analytics. This redirect never proves payment.
+    return new Response(null,{status:303,headers:{Location:'/msp-renewal-kit?payment=processing','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+  }
+  if (path === '/msp-checkout') return checkout(request,env);
+  if (path === '/msp-order') return fulfill(request,env);
   const endpoint = /^\/contact-(token|submit|conversion)(?:\.php|\/)?$/.exec(path);
   if (endpoint) return handleContact(request, env, endpoint[1]);
   if (!['GET', 'HEAD'].includes(request.method)) {
