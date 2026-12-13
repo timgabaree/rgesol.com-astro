@@ -16,6 +16,12 @@
     "ENVIRONMENT": "staging",
     "CONTACT_MODE": "resend"
   },
+  "kv_namespaces": [
+    {
+      "binding": "MSP_STORE",
+      "id": "a1132fe83a8344a1b126fff502afb447"
+    }
+  ],
   "durable_objects": {
     "bindings": [
       {

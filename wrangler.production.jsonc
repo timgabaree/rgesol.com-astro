@@ -30,6 +30,12 @@
     "CONTACT_PROBE_ENABLED": "true",
     "CONTACT_PROBE_PILOT_DAY": "2026-12-13"
   },
+  "kv_namespaces": [
+    {
+      "binding": "MSP_STORE",
+      "id": "ec36592af3d94c55869ff4b3444b5099"
+    }
+  ],
   "durable_objects": {
     "bindings": [
       {
