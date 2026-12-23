@@ -5,7 +5,7 @@ const pages = [
   ...catalog.filter(p=>p.path!=='/websites').map(p=>({route:p.path, modified:'2026-12-23', images:[]})),
   { route: '/websites', modified: '2026-12-23', images: [] },
   { route: '/msp-cost-calculator', modified: '2026-12-13', images: [] },
-  { route: '/msp-renewal-kit', modified: '2026-12-13', images: ['msp-example.webp'] },
+  { route: '/msp-renewal-kit', modified: '2026-12-23', images: ['msp-example.webp'] },
   { route: '/msp-renewal-guide', modified: '2026-12-12', images: [] },
 
   { route: '/', modified: '2026-12-23', images: ['profile-pic-tim-gabaree-900x1200.webp'] },
