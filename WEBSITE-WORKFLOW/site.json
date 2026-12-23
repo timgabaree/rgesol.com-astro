@@ -1,4 +1,8 @@
 {
+  "uptimeRobot": {
+    "home": "<title>RGE Solutions | Business Operations and Technology Services</title>",
+    "contact": "name=\"csrf_token\""
+  },
   "domain": "rgesol.com",
   "branch": "main",
   "worker": "rgesol-com-astro-production",
