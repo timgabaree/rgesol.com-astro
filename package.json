@@ -25,6 +25,7 @@
     "deploy:staging": "npm run check && npm test && npm run build:staging && npm run test:integration && wrangler deploy"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
     "astro": "^7.4.2"
   },
   "devDependencies": {

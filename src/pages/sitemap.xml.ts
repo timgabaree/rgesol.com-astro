@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 
 import {pages as catalog} from '../data/catalog';
 const pages = [
+  { route: '/assistant-tools', modified: '2026-12-23', images: [] },
   ...catalog.filter(p=>p.path!=='/websites').map(p=>({route:p.path, modified:'2026-12-23', images:[]})),
   { route: '/websites', modified: '2026-12-23', images: [] },
   { route: '/msp-cost-calculator', modified: '2026-12-13', images: [] },

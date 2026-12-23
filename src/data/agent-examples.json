@@ -1,0 +1,31 @@
+{
+  "heading": "How AI assistants can help you explore RGE",
+  "teaser": "This site gives compatible assistants read-only access to our 12 services, engagement options and IT cost calculator. Try a scenario below or use your own assistant to prepare questions for Tim. Only you can send an inquiry.",
+  "kicker": "Business scenarios",
+  "title": "What needs attention?",
+  "intro": "Pick a situation to see a practical first step and a question to bring to your team.",
+  "label": "Or describe the problem",
+  "placeholder": "Our project is running late",
+  "result": "A possible starting point",
+  "behind": "RGE connects service recommendations, engagement options and a three-year IT cost comparison through MCP and WebMCP.",
+  "examples": [
+    [
+      "A project keeps slipping",
+      "A project is behind schedule"
+    ],
+    [
+      "An IT contract is up for renewal",
+      "IT support contract renewal coverage"
+    ],
+    [
+      "We need interim leadership",
+      "interim CIO leadership"
+    ],
+    [
+      "Compare three years of IT costs",
+      "@costs"
+    ]
+  ],
+  "theme": "d",
+  "examplePrompt": "Our IT support contract renews in 90 days. Compare a focused review with hands-on implementation and draft three questions for Tim."
+}

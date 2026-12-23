@@ -1,10 +1,12 @@
+import {checkDiscovery} from './check-agents.mjs';
+const discoveryPaths=await checkDiscovery();
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {parse} from 'node-html-parser';
 
 const root=new URL('../dist-production/',import.meta.url);
 import {pages,services} from '../src/data/catalog.ts';
-const routes=['/',...pages.filter(p=>p.path!=='/websites').map(p=>p.path),'/about','/websites','/website-demo','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
+const routes=['/','/assistant-tools',...pages.filter(p=>p.path!=='/websites').map(p=>p.path),'/about','/websites','/website-demo','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
 const documents=new Map();
 let checks=0;
 for(const route of routes){
@@ -24,6 +26,7 @@ for(const [route,doc] of documents){
   if(!value||/^(mailto:|tel:|data:)/.test(value))continue;
   const url=new URL(value,'https://rgesol.com'+route);
   if(url.origin!=='https://rgesol.com')continue;
+  if(discoveryPaths.has(url.pathname)){ checks++;continue; }
   if(documents.has(url.pathname)){
    if(url.hash)assert.ok(documents.get(url.pathname).querySelectorAll('[id]').some(e=>e.id===decodeURIComponent(url.hash.slice(1))),`${route}: broken fragment ${value}`);
   }else{

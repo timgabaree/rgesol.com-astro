@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import {pages as catalog} from '../data/catalog';
-const pages=[['/','Home'],...catalog.filter(p=>p.path!=='/websites').map(p=>[p.path,p.name]),['/about','About RGE Solutions'],['/websites','Websites & Online Presence'],['/msp-cost-calculator','MSP Cost Calculator'],['/msp-renewal-kit','MSP Renewal Decision Kit'],['/msp-renewal-guide','MSP Renewal Guide'],['/contact','Contact'],['/privacy','Privacy policy']];
+const pages=[['/','Home'],['/assistant-tools','AI assistant tools'],...catalog.filter(p=>p.path!=='/websites').map(p=>[p.path,p.name]),['/about','About RGE Solutions'],['/websites','Websites & Online Presence'],['/msp-cost-calculator','MSP Cost Calculator'],['/msp-renewal-kit','MSP Renewal Decision Kit'],['/msp-renewal-guide','MSP Renewal Guide'],['/contact','Contact'],['/privacy','Privacy policy']];
 const images=[
  ['rgesolutions-logo-1200x1200-transparent.webp','RGE Solutions logo'],
  ['rgesolutions-og-descriptive-1200x630.webp','RGE Solutions technology advisory and execution'],

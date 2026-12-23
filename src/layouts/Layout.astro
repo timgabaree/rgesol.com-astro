@@ -12,7 +12,8 @@ const raw=Astro.props.catalog ? serviceHead(Astro.url.pathname.replace(/\.html$|
 const head=production?raw:raw.replace(/(name="robots"\s+content=")[^"]*/, '$1noindex, nofollow, noarchive');
 ---
 <!doctype html>
-<html lang="en-US"><head><Fragment set:html={head}/><script is:inline src="/js/analytics.js" defer></script></head>
+<html lang="en-US"><head><Fragment set:html={head}/><script is:inline src="/js/analytics.js" defer></script><link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json" />
+    <script is:inline type="module" src="/js/webmcp.js"></script></head>
 <body class={data.bodyClass}><a class="skip-link" href="#main-content">Skip to main content</a><Header/><slot/>
 <AnalyticsChoices enableAnalytics={production}/><Footer/>
 <script is:inline src="/js/main.js" defer></script>
