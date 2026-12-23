@@ -30,7 +30,7 @@ export function toolsFor(catalog) {
   });
   add('prepare_inquiry','Return an editable opening note and a contact link. Never sends, saves or books anything.',{id},({id})=>{
     const item=find(id);
-    return {draft:'Hi Tim,\n\nI’d like to discuss '+item.name+'. '+'Could we talk about the next step?',question:item.question,contact:item.contact,requiresHumanReview:true};
+    return {draft:'Hi Tim,\n\nI’d like to discuss '+item.name+'. '+'Could we talk about the next step?',question:item.question,url:item.url,contact:item.contact,requiresHumanReview:true};
   });
   add('compare_engagements','Compare five ways to work with RGE, from a focused review to interim leadership.',{},()=>({options:catalog.engagements}));
   const dollars={type:'integer',minimum:0,maximum:999999999,description:'Whole US dollars'};

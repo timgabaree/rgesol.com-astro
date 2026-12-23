@@ -1,6 +1,6 @@
 {
   "heading": "How AI assistants can help you explore RGE",
-  "teaser": "This site gives compatible assistants read-only access to our 12 services, engagement options and IT cost calculator. Try a scenario below or use your own assistant to prepare questions for Tim. Only you can send an inquiry.",
+  "teaser": "Start with a business decision, such as whether to renew an IT contract. Try a scenario here, or take a question to the AI assistant you already use.",
   "kicker": "Business scenarios",
   "title": "What needs attention?",
   "intro": "Pick a situation to see a practical first step and a question to bring to your team.",
@@ -27,5 +27,27 @@
     ]
   ],
   "theme": "d",
-  "examplePrompt": "Our IT support contract renews in 90 days. Compare a focused review with hands-on implementation and draft three questions for Tim."
+  "examplePrompt": "Our IT support contract renews in 90 days. Using rgesol.com, please identify the RGE Solutions services that could help us decide what to do. Compare a focused review with hands-on implementation and suggest three questions to ask Tim. Link to the relevant pages.",
+  "followUp": "What information should we gather before meeting with Tim?",
+  "benefits": [
+    "Match a business challenge to relevant RGE services.",
+    "Compare advisory support with hands-on implementation.",
+    "Estimate three-year IT support costs using sample figures."
+  ],
+  "why": "I built this guide because a client facing a contract renewal may have a deadline and a stack of proposals long before they know which service to ask for. I wanted them to be able to compare options and see which assumptions could change the decision.",
+  "whyMore": "For example, you can try different transition costs and see how they affect a three-year comparison. The calculator does the arithmetic. You and your team decide how to weigh cost, service quality and risk.",
+  "sourceLinks": [
+    [
+      "IT vendor optimization",
+      "https://rgesol.com/services/it-vendor-optimization"
+    ],
+    [
+      "Cost optimization",
+      "https://rgesol.com/services/cost-optimization"
+    ],
+    [
+      "How we work",
+      "https://rgesol.com/how-we-work"
+    ]
+  ]
 }

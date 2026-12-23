@@ -63,3 +63,10 @@ test('three-year estimates use annual and setup costs',()=>{
   assert.deepEqual(data.totals.map(x=>x.cost),[1050000,830000,900000]);
   assert.deepEqual(data.lowest,['shared']);
 });
+
+test('the example supplies direct sources and inquiry drafts retain their public page',async()=>{
+  const {default:guide}=await import('../src/data/agent-examples.json',{with:{type:'json'}});
+  const urls=new Set([...catalog.items,...(catalog.records||[]),...(catalog.engagements||[])].flatMap(row=>Object.values(row)));
+  for(const [label,url] of guide.sourceLinks)assert(label && urls.has(url),url);
+  for(const item of catalog.items)assert.equal(call('prepare_inquiry',{id:item.id}).url,item.url);
+});
