@@ -6,7 +6,8 @@ RGE Solutions LLC, also known as Really Good Engineering Solutions, is led by Ti
 
 ## Services
 
-- [Where Tim can help](https://rgesol.com/#services) covers program recovery, rising costs, service launches, and technology investments or business integration.
+- [Services](https://rgesol.com/services) covers business operations, technology, growth, executive leadership and websites.
+- [How we work](https://rgesol.com/how-we-work) explains five engagement options.
 - [Start with one decision](https://rgesol.com/#approach) describes a focused program or spending review and a short written brief covering findings, options, tradeoffs, and the recommended first step.
 
 ## Website development and IT tools

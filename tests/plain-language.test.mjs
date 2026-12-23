@@ -40,10 +40,14 @@ test('only name, email and message are required, and optional topic labels match
   const contact = parse(await source('src/pages/contact.astro'));
   const options = contact.querySelectorAll('select[name="topic"] option');
   assert.deepEqual(contact.querySelectorAll('[required]').map(field => field.getAttribute('name')), ['name', 'email', 'message']);
-  assert.deepEqual(options.map(option => option.getAttribute('value')), [
-    '', 'technology-operating-model', 'infrastructure-cloud-modernization', 'cybersecurity-compliance-readiness',
-    'vendor-spend-rationalization', 'ai-data-automation-advisory', 'program-recovery-execution-support', 'service-launch', 'executive-advisory', 'other',
+  const services = JSON.parse(await source('src/data/services.json'));
+  assert.equal(services.length, 12);
+  assert.equal(new Set(services.map(s=>s.slug)).size, 12);
+  assert.match(await source('src/pages/contact.astro'), /services.map/);
+  for (const service of services) assert.equal(TOPICS[service.slug], service.name);
+  assert.deepEqual(options.filter(o=>!o.getAttribute('value').includes('{')).map(o=>o.getAttribute('value')), [
+    '', 'kit', 'infrastructure-cloud-modernization', 'cybersecurity-compliance-readiness', 'executive-advisory', 'other',
   ]);
-  for (const option of options) assert.equal(option.textContent.trim(), TOPICS[option.getAttribute('value')]);
+  for (const option of options.filter(o=>!o.getAttribute('value').includes('{'))) assert.equal(option.textContent.trim(), TOPICS[option.getAttribute('value')]);
   assert.match(contact.textContent, /timgabaree@rgesol\.com/);
 });

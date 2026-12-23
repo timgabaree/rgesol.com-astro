@@ -1,3 +1,9 @@
+---
+const path = Astro.url.pathname.replace(/\.html$|\/$/,'');
+import { services } from '../data/catalog';
+const current = services.find(s=>s.path===path);
+const contact = current ? '/contact?topic='+current.slug : '/contact';
+---
 <header class="site-header">
   <div class="site-header-inner">
     <a
@@ -28,19 +34,19 @@
       class="site-nav"
       aria-label="Primary">
       <ul class="site-nav-list">
-        <li class="site-nav-item"><a class="site-nav-link" href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Home</a></li>
-        <li class="site-nav-item"><a class="site-nav-link" href="/#services">Where I can help</a></li>
-        <li class="site-nav-item"><a class="site-nav-link" href="/#proof">Examples</a></li>
-        <li class="site-nav-item"><a class="site-nav-link" href="/websites" aria-current={Astro.url.pathname === "/websites" ? "page" : undefined}>Websites</a></li>
-        <li class="site-nav-item"><a class="site-nav-link" href="/msp-cost-calculator" aria-current={Astro.url.pathname === "/msp-cost-calculator" ? "page" : undefined}>IT calculator</a></li>
-        <li class="site-nav-item"><a class="site-nav-link" href="/about" aria-current={Astro.url.pathname === "/about" ? "page" : undefined}>About</a></li>
-        <li class="site-nav-item mobile-contact"><a class="site-nav-link" href="/contact" aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}>Talk with Tim</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/" aria-current={path === "" ? "page" : undefined}>Home</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/services" aria-current={path === "/services" ? "page" : undefined}>Services</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/how-we-work" aria-current={path === "/how-we-work" ? "page" : undefined}>How we work</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/websites" aria-current={path === "/websites" ? "page" : undefined}>Websites</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/msp-cost-calculator" aria-current={path === "/msp-cost-calculator" ? "page" : undefined}>IT calculator</a></li>
+        <li class="site-nav-item"><a class="site-nav-link" href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a></li>
+        <li class="site-nav-item mobile-contact"><a class="site-nav-link" href={contact} aria-current={path === "/contact" ? "page" : undefined}>Talk with Tim</a></li>
       </ul>
     </nav>
     <a
       class="site-header-cta"
-      aria-current={Astro.url.pathname === "/contact" ? "page" : undefined}
-      href="/contact">
+      aria-current={path === "/contact" ? "page" : undefined}
+      href={contact}>
       Talk with Tim
     </a>
   </div>

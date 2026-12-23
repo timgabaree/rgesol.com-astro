@@ -1,0 +1,383 @@
+[
+  {
+    "slug": "business-transformation",
+    "name": "Business Transformation",
+    "group": 0,
+    "summary": "Build the organization your next stage of growth requires.",
+    "problem": "Opening a second location can expose how many decisions still land on the founder’s desk. We work with leadership and frontline staff to decide what each location can own, what to share and where customers need a consistent experience.",
+    "deliver": [
+      "A map of decisions and responsibilities",
+      "A pilot plan with staffing and cost estimates",
+      "A practical guide for opening the next location"
+    ],
+    "example": "Opening a second location",
+    "steps": [
+      [
+        "First 30 days",
+        "Follow a customer order from sale to payment. Identify delays that depend on one person and measure the time customers wait."
+      ],
+      [
+        "60 days",
+        "Give a local manager authority to handle routine exceptions. Work through the first cases together and check the effect on customers and margins."
+      ],
+      [
+        "90 days",
+        "Compare both locations, revise the approval limits and train a second manager to run the process."
+      ],
+      [
+        "One year",
+        "Local leaders can open another location using the same guide and adapt it as demand changes."
+      ]
+    ],
+    "lasting": "We coach managers through difficult exceptions and help them prepare a deputy. Leadership reviews recurring issues each quarter and changes the rules when they get in the way.",
+    "prompt": "Which decisions still come back to you as the business grows?",
+    "proof": 0
+  },
+  {
+    "slug": "operational-excellence",
+    "name": "Operational Excellence",
+    "group": 0,
+    "summary": "Serve more customers without making every order harder to deliver.",
+    "problem": "When orders sit between sales and fulfillment, adding people may simply move the queue. We follow actual orders with your staff, remove duplicate work and test a simpler handoff on the next shift.",
+    "deliver": [
+      "A workflow showing delays and rework",
+      "A tested procedure for routine orders and exceptions",
+      "A scorecard for delivery time, errors and backlog"
+    ],
+    "example": "Shortening the wait from order to delivery",
+    "steps": [
+      [
+        "First 30 days",
+        "Sample late orders and compare them with on-time deliveries. Measure time spent waiting for missing details."
+      ],
+      [
+        "60 days",
+        "Test a shorter intake form and put one person in charge of resolving incomplete orders before the shift ends."
+      ],
+      [
+        "90 days",
+        "Compare turnaround and error rates with the starting point. Shift leads teach the revised process to another team."
+      ],
+      [
+        "One year",
+        "Supervisors spot bottlenecks early and can adjust staffing for peak weeks without sacrificing quality."
+      ]
+    ],
+    "lasting": "We help supervisors run short reviews around real exceptions. A backup lead practices running the shift and updating the procedure as customer needs change.",
+    "prompt": "Where does work slow down or have to be done twice?",
+    "proof": 0
+  },
+  {
+    "slug": "program-recovery",
+    "name": "Program and Project Recovery",
+    "group": 0,
+    "summary": "Give customers a delivery date they can count on.",
+    "problem": "When every update says the project is on track and the customer is still waiting, we sit down with both sides. We check the work against the commitment, challenge unrealistic dates and help the team deliver the first corrected milestone.",
+    "deliver": [
+      "A candid assessment of missed commitments",
+      "A recovery schedule with owners and dependencies",
+      "Acceptance criteria and a customer review process"
+    ],
+    "example": "Restoring confidence after a missed release",
+    "steps": [
+      [
+        "First 30 days",
+        "Demonstrate the working product to the customer. Separate release blockers from improvements that can wait."
+      ],
+      [
+        "60 days",
+        "Resolve the first blocker alongside delivery staff. Let the customer test the fix before committing to the next date."
+      ],
+      [
+        "90 days",
+        "Review completed milestones with the customer and compare promised dates with actual acceptance. Address the causes of repeat delays."
+      ],
+      [
+        "One year",
+        "Program leads can flag risks early, offer credible alternatives and protect future commitments."
+      ]
+    ],
+    "lasting": "We pair leads across disciplines so each has someone who can step in. Together we rehearse the difficult customer conversations and review how the next release went.",
+    "prompt": "What was promised, and what is the customer still waiting for?",
+    "proof": 0
+  },
+  {
+    "slug": "cost-optimization",
+    "name": "Cost Optimization",
+    "group": 0,
+    "summary": "Find savings you can verify without weakening service.",
+    "problem": "Rising invoices can reflect growth, unused capacity or an old contract that no longer fits. We trace spending to actual use with finance and operations, then help owners make changes and check the next bill.",
+    "deliver": [
+      "A spending baseline tied to business activity",
+      "Options with transition costs and service risks",
+      "A savings register separating estimates from realized savings"
+    ],
+    "example": "Reducing duplicate software costs",
+    "steps": [
+      [
+        "First 30 days",
+        "Match invoices to contracts, users and renewal dates. Identify tools that appear to do the same job."
+      ],
+      [
+        "60 days",
+        "Test a shared license pool with one department. Confirm coverage, migration effort and cancellation terms before changing contracts."
+      ],
+      [
+        "90 days",
+        "Reconcile the new invoices with finance. Record actual savings separately from future reductions and monitor support requests."
+      ],
+      [
+        "One year",
+        "Budget owners check usage before renewals and can show where freed funds went."
+      ]
+    ],
+    "lasting": "We teach department leads to reconcile a bill, question an assumption and defend a necessary expense. A second reviewer checks the figures before they enter the budget.",
+    "prompt": "Which expense is growing faster than the business it supports?",
+    "proof": 1
+  },
+  {
+    "slug": "technology-strategy",
+    "name": "Technology Strategy and Modernization",
+    "group": 1,
+    "summary": "Choose technology investments that help the business grow.",
+    "problem": "A system may still run reliably while making it hard to add a customer or launch a product. We compare improving it, replacing it and leaving it alone. Then we work with users and engineers to test the most important assumption.",
+    "deliver": [
+      "A business case with costs and risks",
+      "A phased roadmap with funding decisions",
+      "A migration test and a fallback plan"
+    ],
+    "example": "Replacing a customer onboarding system",
+    "steps": [
+      [
+        "First 30 days",
+        "Observe staff setting up new accounts. Measure duplicate entry, delays and failures, and identify the systems that share customer data."
+      ],
+      [
+        "60 days",
+        "Test one onboarding path with representative data. Compare the integration effort and support needs with improving the current system."
+      ],
+      [
+        "90 days",
+        "Run a limited rollout with support staff. Review errors, time to first use and rollback readiness before expanding."
+      ],
+      [
+        "One year",
+        "Business and technology leaders revisit spending as customer volume, reliability and support costs change."
+      ]
+    ],
+    "lasting": "We coach application owners to explain investment choices in business terms. Support staff practice recovery while a second engineer learns the critical integrations.",
+    "prompt": "What is your current technology preventing the business from doing?",
+    "proof": 0
+  },
+  {
+    "slug": "ai-automation",
+    "name": "AI and Automation",
+    "group": 1,
+    "summary": "Decide where automation earns its keep.",
+    "problem": "A team spending hours sorting requests may need a clearer form, a simple rule or help from AI. We compare those options with the people doing the work and design a limited evaluation with privacy safeguards and human review.",
+    "deliver": [
+      "A ranked list of opportunities and risks",
+      "A test plan with permitted data and review rules",
+      "A recommendation to proceed, revise or stop"
+    ],
+    "example": "Evaluating a tool that sorts support requests",
+    "steps": [
+      [
+        "First 30 days",
+        "Measure routing time and costly mistakes. Identify sensitive information and define which decisions must stay with staff."
+      ],
+      [
+        "60 days",
+        "Compare manual routing, simple rules and AI suggestions on approved examples. Review incorrect suggestions with experienced staff."
+      ],
+      [
+        "90 days",
+        "Include human review time and ongoing cost in the decision. Document where each option fails and whether a larger trial is warranted."
+      ],
+      [
+        "One year",
+        "If the tool is adopted, owners can retest it when request patterns change and switch back to manual routing when needed."
+      ]
+    ],
+    "lasting": "We help reviewers build a set of difficult cases and teach the next reviewer how to assess errors. A named owner sets thresholds for pausing the tool.",
+    "prompt": "Which repetitive task takes the most time, and what happens if it goes wrong?",
+    "proof": 2
+  },
+  {
+    "slug": "it-vendor-optimization",
+    "name": "IT Service and Vendor Optimization",
+    "group": 1,
+    "summary": "Know what you’re buying before you renew IT support.",
+    "problem": "Two proposals can look similar until a system fails after hours. We compare the contract with actual tickets, interview the people who depend on support and calculate what renewing, sharing the work or bringing it in-house would require.",
+    "deliver": [
+      "A coverage and contract gap review",
+      "A three-year comparison including transition costs",
+      "Negotiation questions and a handover checklist"
+    ],
+    "example": "Choosing support coverage before renewal",
+    "steps": [
+      [
+        "Before requesting bids",
+        "Review ticket volume by hour, location and severity. Check what the current fee covers and when notice is due."
+      ],
+      [
+        "During evaluation",
+        "Walk vendors through the same outage scenario. Price escalation, on-call staffing and the work your employees would still do."
+      ],
+      [
+        "Before signing",
+        "Brief leadership on tradeoffs and rehearse the handover with the people who will answer the first call."
+      ],
+      [
+        "At the next review",
+        "Managers compare actual bills and resolution times with the service levels they purchased."
+      ]
+    ],
+    "lasting": "We help the service owner and a backup run vendor reviews, test escalation contacts and keep a renewal calendar so the next decision starts early.",
+    "prompt": "When is your renewal deadline, and what coverage concerns you most?",
+    "proof": 3
+  },
+  {
+    "slug": "mergers-acquisitions",
+    "name": "Mergers, Acquisitions and Integration",
+    "group": 2,
+    "summary": "Keep customers served while two businesses come together.",
+    "problem": "A deal can look straightforward until you ask who can take orders, issue invoices or restore access on the first morning. We work with both companies to uncover dependencies, estimate integration costs and practice the handoffs that matter.",
+    "deliver": [
+      "An operational and technology risk register",
+      "A first-day checklist with named backups",
+      "A phased integration budget and schedule"
+    ],
+    "example": "Combining two customer support operations",
+    "steps": [
+      [
+        "Before close",
+        "Review permitted information on contracts, staffing and system access. Flag restrictions and unpriced work for the deal team."
+      ],
+      [
+        "Day one",
+        "Test call routing and staff access. Keep escalation paths open in both businesses while leads resolve gaps."
+      ],
+      [
+        "First 90 days",
+        "Pilot one shared queue. Compare missed calls, resolution times and costs before moving more customers."
+      ],
+      [
+        "One year",
+        "Managers can verify which expected savings materialized and which local practices are worth retaining."
+      ]
+    ],
+    "lasting": "We pair leads from both businesses and have them train each other on critical tasks. Together they maintain a checklist for future acquisitions and nominate backups for key roles.",
+    "prompt": "What must keep working on the first day after close?",
+    "proof": 1
+  },
+  {
+    "slug": "portfolio-operations",
+    "name": "Private Equity and Portfolio Operations",
+    "group": 2,
+    "summary": "Turn the investment thesis into operating decisions.",
+    "problem": "A board expects better margins, but the operating team needs to know which changes will help without costing customers. We work with management to test assumptions against actual work, prioritize opportunities and carry the first improvement through to results.",
+    "deliver": [
+      "A baseline for costs, capacity and service",
+      "A 100-day operating plan with responsible leaders",
+      "A board report tracking results against assumptions"
+    ],
+    "example": "Improving margins across a group of branches",
+    "steps": [
+      [
+        "First 30 days",
+        "Compare staffing, overtime and order volume by branch. Ask managers to explain regional differences before setting targets."
+      ],
+      [
+        "60 days",
+        "Test a scheduling change at two branches and check margin alongside missed deliveries and staff turnover."
+      ],
+      [
+        "100 days",
+        "Validate the effect with finance and take a recommendation to the board on where to expand, adapt or stop."
+      ],
+      [
+        "One year",
+        "Management can explain the sources of margin improvement and show whether customer retention held up."
+      ]
+    ],
+    "lasting": "We coach branch managers to interpret their own numbers and present the tradeoffs to leadership. Each manager prepares a successor to lead a review and challenge the forecast.",
+    "prompt": "Which assumption in the operating plan needs to be tested first?",
+    "proof": 1
+  },
+  {
+    "slug": "product-development",
+    "name": "Product and Service Development",
+    "group": 2,
+    "summary": "Improve the product to win and keep customers.",
+    "problem": "When prospects hesitate or customers leave after the first month, a longer feature list may miss the problem. We listen to buyers, watch them use the product and work with sales, engineering and support to test a change worth paying for.",
+    "deliver": [
+      "A prioritized list of customer problems",
+      "A prototype and a plan for testing demand",
+      "A launch plan covering pricing, delivery and support"
+    ],
+    "example": "Helping new customers get value sooner",
+    "steps": [
+      [
+        "First 30 days",
+        "Observe first-time users and review lost sales. Identify the step where customers stall and measure how many finish setup."
+      ],
+      [
+        "60 days",
+        "Build a simpler setup path with the product team and test it with a small group. Ask support to track repeat questions."
+      ],
+      [
+        "90 days",
+        "Compare activation, paid conversions and support effort. Use the findings to decide whether to expand the release."
+      ],
+      [
+        "One year",
+        "Product leads can connect improvements to renewals, customer growth and the cost of serving each account."
+      ]
+    ],
+    "lasting": "We help product managers lead customer interviews and coach team members to run the next test. Sales and support bring evidence to regular roadmap decisions.",
+    "prompt": "What are customers asking for, struggling with or leaving over?",
+    "proof": 4
+  },
+  {
+    "slug": "executive-leadership",
+    "name": "Fractional and Interim Executive Leadership",
+    "group": 3,
+    "summary": "Give your team experienced leadership through a transition.",
+    "problem": "A vacancy, rapid growth or a major change can leave important decisions waiting. Tim Gabaree works directly with your CEO and team as a fractional or interim CIO, COO or CTO, with clear authority, priorities and a plan for the next leader.",
+    "deliver": [
+      "A leadership mandate with decision rights",
+      "An operating plan and executive reporting schedule",
+      "A succession plan and working handover"
+    ],
+    "example": "Covering a CIO vacancy during a major investment",
+    "steps": [
+      [
+        "First 30 days",
+        "Meet department heads and staff, review urgent risks and give the CEO options on pending commitments."
+      ],
+      [
+        "60 days",
+        "Lead an investment decision and work through the first implementation milestone with staff. Coach a deputy through the weekly operating review."
+      ],
+      [
+        "90 days",
+        "Have the deputy lead the review and brief the CEO. Check service reliability, staffing needs and the decisions still awaiting action."
+      ],
+      [
+        "At handover",
+        "The incoming leader has the decision history, working relationships and a team that can handle routine issues independently."
+      ]
+    ],
+    "lasting": "Tim mentors potential successors through real decisions, gives private feedback and tests coverage during planned absences. The CEO gets a candid assessment of readiness and remaining gaps.",
+    "prompt": "What decisions need an executive owner, and for how long?",
+    "proof": 5
+  },
+  {
+    "slug": "websites",
+    "name": "Websites and Digital Presence",
+    "group": 3,
+    "summary": "Help visitors understand your offer, get a quote or book a conversation.",
+    "steps": []
+  }
+]

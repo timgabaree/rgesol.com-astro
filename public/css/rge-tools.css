@@ -126,3 +126,20 @@
   .rg-track{display:none}
   .rg-sheet input{border:0;min-height:0;padding:0}
 }
+
+/* Service directory, service details and engagement options */
+.portfolio { overflow-wrap: anywhere }
+.portfolio .rg-intro strong { color:var(--text) }
+.portfolio .rg-intro { max-width:54rem }
+.portfolio .rg-band { margin-bottom:3.5rem }
+.catalog-row { display:grid; grid-template-columns: 1fr 1.85fr; gap:clamp(2rem,5vw,5rem); padding:clamp(2rem,4vw,3.4rem) 0; border-top:1px solid var(--line); scroll-margin-top:6rem }
+.catalog-row article + article { margin-top:1.35rem; padding-top:1.35rem; border-top:1px solid var(--line) }
+.catalog-row article h3 { margin:0 0 .55rem; color:var(--warm) }
+.catalog-row article p { margin:0 }
+.portfolio .rg-project-start { margin-top:1.5rem }
+@media(max-width:800px){
+  .catalog-row { grid-template-columns:1fr; gap:1rem }
+  .portfolio h1 { font-size:clamp(1.85rem,7.6vw,3.6rem) }
+  .portfolio .rg-label { font-size:.78rem }
+  .portfolio .rg-trio { grid-template-columns:1fr; gap:1rem }
+}

@@ -3,7 +3,8 @@ import {readFile,stat} from 'node:fs/promises';
 import {parse} from 'node-html-parser';
 
 const root=new URL('../dist-production/',import.meta.url);
-const routes=['/','/about','/websites','/website-demo','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
+import {pages,services} from '../src/data/catalog.ts';
+const routes=['/',...pages.filter(p=>p.path!=='/websites').map(p=>p.path),'/about','/websites','/website-demo','/msp-cost-calculator','/msp-renewal-kit','/msp-renewal-guide','/contact','/privacy','/sitemap','/thank-you','/404'];
 const documents=new Map();
 let checks=0;
 for(const route of routes){
@@ -35,6 +36,17 @@ for(const [route,doc] of documents){
  for(const input of doc.querySelectorAll('input:not([type="hidden"]),select,textarea')){
   assert.ok(doc.querySelectorAll('label').some(label=>label.getAttribute('for')===input.id),route+' form label');checks++;
  }
+}
+assert.equal(services.length,12);
+for (const {path,slug,name} of services) {
+ const doc=documents.get(path);
+ assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'),'https://rgesol.com'+path);
+ assert.ok(documents.get('/services').querySelector('main a[href="'+path+'"]'));
+ assert.ok(doc.querySelector('main a[href="/contact?topic='+slug+'"]'));
+ assert.equal(documents.get('/contact').querySelector('option[value="'+slug+'"]').textContent,name);
+ const graph=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+ assert.ok(graph.some(item=>item['@type']==='Service' && item.url==='https://rgesol.com'+path));
+ checks+=5;
 }
 const sitemap=await readFile(new URL('sitemap.xml',root),'utf8');
 assert.doesNotMatch(sitemap,/xml-stylesheet|\.xsl|thank-you|\/404/);checks++;

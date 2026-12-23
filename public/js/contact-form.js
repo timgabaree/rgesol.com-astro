@@ -8,11 +8,30 @@
   const topic = new URLSearchParams(location.search).get('topic');
   const subject = form.querySelector('#topic');
   const message = form.querySelector('#message');
-  if (subject && message && (topic === 'websites' || topic === 'kit')) {
-    if (!subject.value) subject.value = topic === 'websites' ? 'service-launch' : 'vendor-spend-rationalization';
+  if (subject && message) {
+    const aliases = new Map([
+      ['service-launch','product-development'], ['technology-operating-model','operational-excellence'],
+      ['vendor-spend-rationalization','it-vendor-optimization'], ['ai-data-automation-advisory','ai-automation'],
+      ['program-recovery-execution-support','program-recovery']
+    ]);
+    const requested = aliases.get(topic) || topic;
+    if (!subject.value && Array.from(subject.options).some(opt => opt.value === requested)) subject.value = requested;
     const label = form.querySelector('label[for="message"]');
-    if (label) label.textContent = topic === 'websites' ? 'Tell me about your website project (required)' : 'Your MSP kit question (required)';
-    message.placeholder = topic === 'websites' ? 'Who are you trying to reach, what should visitors do and when would you like to launch?' : 'What would you like to know about the MSP kit? Please leave out payment and contract details.';
+    function updatePrompt() {
+      const selection = document.querySelector('#selected-service');
+      if (selection) {
+        selection.hidden = !subject.value;
+        selection.textContent = subject.value ? subject.selectedOptions[0].textContent : '';
+      }
+      const website = subject.value === 'websites';
+      const kit = subject.value === 'kit';
+      if (label) label.textContent = website ? 'Tell me about your website project (required)' : kit ? 'Your MSP kit question (required)' : 'What’s happening? (required)';
+      message.placeholder = website ? 'Who are you trying to reach, what should visitors do and when would you like to launch?' :
+        kit ? 'What would you like to know about the MSP kit? Please leave out payment and contract details.' :
+        'What would you like to change? Is there a deadline coming up?';
+    }
+    subject.addEventListener('change', updatePrompt);
+    updatePrompt();
   }
 
   const tokenField = form.querySelector('#csrf_token');

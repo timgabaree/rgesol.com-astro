@@ -1,4 +1,5 @@
 ---
+import {groups,services} from '../data/catalog';
 import Layout from '../layouts/Layout.astro';
 import ContactActions from '../components/ContactActions.astro';
 ---
@@ -8,9 +9,9 @@ import ContactActions from '../components/ContactActions.astro';
       <div class="founder-card founder-card-with-photo">
         <div class="founder-copy">
           <p class="brand-banner">RGE Solutions</p>
-          <h1>Get a stalled program moving. Find out where the money is going.</h1>
-          <p class="founder-intro">I’m Tim Gabaree. Call me when a customer is waiting on something your team promised, costs keep climbing and nobody can explain why, or you need a second set of eyes before a big decision. I’ll talk with the people doing the work, find out what’s getting in their way, and roll up my sleeves to help fix it.</p>
-          <ContactActions />
+          <h1>Solve problems, improve performance and grow.</h1>
+          <p class="founder-intro">I’m Tim Gabaree, founder of RGE Solutions. We work alongside your people to get stalled programs moving, simplify operations and build products and services customers want. We help your team put changes into practice and develop the next generation of leaders.</p>
+          <div class="contact-actions"><a class="button primary" href="/services">Explore our services</a><a class="story-link" href="/how-we-work">How we work</a></div>
         </div>
         <img class="founder-photo" src="/media/profile-pic-tim-gabaree-900x1200.webp"
           alt="Tim Gabaree, founder of RGE Solutions" width="900" height="1200"
@@ -19,42 +20,19 @@ import ContactActions from '../components/ContactActions.astro';
     </section>
 
     <section id="work" class="section situation-section" aria-labelledby="services">
-      <h2 id="services">Where I can help</h2>
+      <h2 id="services">How we can help</h2>
       <div class="service-grid">
-        <article class="service-card">
-          <h3>A program is missing commitments.</h3>
-          <p>I’ll sit down with your team and the customer, trace where delivery breaks down, and help them agree on who owns the next steps. Then we’ll work through those steps together.</p>
-        </article>
-        <article class="service-card">
-          <h3>Spending keeps going up.</h3>
-          <p>I’ll follow the money through invoices, contracts, and actual use. You’ll see what you’re paying for, what the business still needs, and where you have room to cut or share costs.</p>
-          <a class="story-link" href="/msp-cost-calculator">Compare IT support costs</a>
-        </article>
-        <article class="service-card">
-          <h3>You’re getting ready to launch a service.</h3>
-          <p>Which customers should you serve first? What happens after the sale? I’ll work through those questions with sales, operations, and support so the people making the promise and the people delivering it agree on what it takes.</p>
-        </article>
-        <article class="service-card">
-          <h3>You’re bringing businesses together or making a technology investment.</h3>
-          <p>If you’re combining teams, moving systems to the cloud, or considering AI, I’ll help you weigh cost, security, and what your people can support. We’ll identify what needs to change and what already works well enough to keep.</p>
-        </article>
+        {groups.map((group,i)=><article class="service-card">
+          <h3>{group}</h3>
+          <ul>{services.filter(s=>s.group===i).map(s=><li><a class="story-link" href={s.path}>{s.name}</a></li>)}</ul>
+        </article>)}
       </div>
-      <div class="service-grid" style="margin-top:1.25rem">
-        <article class="service-card">
-          <h3>Your website needs to bring in customers.</h3>
-          <p>I’ll use AI to build a working prototype quickly. Together we’ll refine the copy, design and customer experience, then launch a site that helps the right people find you and get in touch.</p>
-          <a class="story-link" href="/websites">Explore websites and online presence</a>
-        </article>
-        <article class="service-card">
-          <h3>Your IT support contract is coming up for renewal.</h3>
-          <p>What changes if you keep the provider, split the work or bring it in-house? Start with a free calculator and see which costs could change your decision.</p>
-          <a class="story-link" href="/msp-renewal-guide">Read the MSP renewal guide</a>
-        </article>
-      </div>
+      <div class="contact-actions"><a class="story-link" href="/msp-cost-calculator">Compare IT support costs</a><a class="story-link" href="/msp-renewal-guide">Read the MSP renewal guide</a></div>
     </section>
 
     <section id="proof" class="section situation-section" aria-labelledby="examples-heading">
       <h2 id="examples-heading">Two examples from my leadership work</h2>
+      <p>These examples come from my earlier leadership roles.</p>
       <div class="service-grid">
         <article class="service-card">
           <h3>Getting a $115 million federal program back on track.</h3>

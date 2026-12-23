@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+const options=[
+ ['Focused review','You need to make a decision. Bring a contract, a budget or a missed commitment. We’ll check the evidence and give you a short written brief with options, tradeoffs and a recommendation.'],
+ ['Defined project','You need a specific result, such as a working website or a plan for combining two teams. We’ll define what’s included, set milestones and show you the work as it takes shape.'],
+ ['Hands-on implementation','You know what needs to change and need help making it work. We’ll pilot the change alongside your staff, fix problems as they surface and train the people who will carry it forward.'],
+ ['Ongoing advisory support','You want an independent perspective on recurring decisions. We’ll meet at a rhythm that fits your business, challenge assumptions and revisit earlier decisions as results come in.'],
+ ['Fractional or interim leadership','You need someone accountable for day-to-day decisions. Tim can serve part time or cover a transition as CIO, COO or CTO, mentor the next leader and plan the handover with your CEO.']
+];
+---
+<Layout page="websites" catalog>
+  <main id="main-content" class="rge-tools portfolio">
+    <header class="rg-hero">
+      <p class="rg-label">RGE Solutions</p>
+      <h1>How we work</h1>
+      <p class="rg-intro">You work directly with Tim Gabaree, founder of RGE Solutions. Start with the decision you face, who it affects and what’s at stake. Together we’ll decide how much help you need.</p>
+      <div class="rg-actions"><a class="rg-primary" href="/contact">Talk with Tim</a><a href="/services">Explore services</a></div>
+    </header>
+    <section class="catalog-row"><h2>Five ways to work together</h2>
+      <div>{options.map(([title,detail])=><article><h3>{title}</h3><p>{detail}</p></article>)}</div>
+    </section>
+    <section class="rg-band"><h2>What to expect</h2>
+      <div class="rg-trio">
+        <div><h3>Before work begins</h3><p>We’ll put the scope, fees, timing and responsibilities in writing. You’ll know who is involved and how we’ll judge success before you commit.</p></div>
+        <div><h3>While we work</h3><p>We’ll check assumptions with the people closest to the work and explain where the evidence points, even when it changes our recommendation. You decide whether to expand the scope.</p></div>
+        <div><h3>As your team takes over</h3><p>We’ll review results with the person responsible, practice difficult cases together and leave a record of decisions, open risks and what to check next.</p></div>
+      </div>
+    </section>
+    <section class="rg-project-start"><div><h2>Have a deadline coming up?</h2><p>A few lines are enough. Please leave out confidential information.</p></div><a class="rg-primary" href="/contact">Start a conversation</a></section>
+  </main>
+</Layout>

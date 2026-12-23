@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {services,groups,resources} from '../../data/catalog';
+export function getStaticPaths(){
+  return services.filter(s=>s.slug!=='websites').map(service=>({params:{slug:service.slug},props:{service}}))
+}
+const {service:s}=Astro.props;
+const contact='/contact?topic='+s.slug;
+const [link,label]=resources[s.proof!];
+const next=services[services.findIndex(item=>item.slug===s.slug)+1] ?? services[0];
+---
+<Layout page="websites" catalog>
+  <main id="main-content" class="rge-tools portfolio">
+    <header class="rg-hero">
+      <p class="rg-label"><a href="/services">Services</a> / {groups[s.group]}</p>
+      <h1>{s.name}</h1>
+      <p class="rg-intro"><strong>{s.summary}</strong> {s.problem}</p>
+      <div class="rg-actions"><a class="rg-primary" href={contact}>Talk with Tim</a><a href="#example">See an example</a></div>
+    </header>
+    <section class="rg-band">
+      <h2>What we deliver</h2>
+      <div class="rg-trio">{s.deliver!.map(item=><h3>{item}</h3>)}</div>
+    </section>
+    <section id="example" class="catalog-row">
+      <div><p class="rg-label">An example of success</p><h2>{s.example}</h2><p>Illustrative milestones. We’ll set the timing and measures with your team.</p></div>
+      <div>{s.steps.map(([when,action])=><article><h3>{when}</h3><p>{action}</p></article>)}</div>
+    </section>
+    <section class="catalog-row">
+      <h2>How your team builds on the work</h2>
+      <div><p>{s.lasting}</p><a href={link}>{label}</a>
+        {s.slug==='it-vendor-optimization' && <p class="rg-actions"><a href="/msp-renewal-guide">Renewal guide</a><a href="/msp-renewal-kit">MSP decision kit</a></p>}
+      </div>
+    </section>
+    <section class="rg-project-start">
+      <div><h2>{s.prompt}</h2><a href="/how-we-work">How we work</a></div>
+      <a class="rg-primary" href={contact}>Discuss this service</a>
+    </section>
+    <nav class="rg-actions" aria-label="Explore services"><a href="/services">All services</a><a href={next.path}>Next · {next.name} →</a></nav>
+  </main>
+</Layout>

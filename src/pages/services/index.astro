@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {groups,services} from '../../data/catalog';
+---
+<Layout page="websites" catalog>
+  <main id="main-content" class="rge-tools portfolio">
+    <header class="rg-hero">
+      <p class="rg-label">RGE Solutions</p>
+      <h1>Services</h1>
+      <p class="rg-intro">What needs to change for your business to grow? Choose a starting point below, or bring the question directly to Tim Gabaree, founder of RGE Solutions.</p>
+      <div class="rg-actions"><a class="rg-primary" href="/contact">Talk with Tim</a><a href="/how-we-work">How we work</a></div>
+    </header>
+    {groups.map((group,i)=>
+      <section class="catalog-row">
+        <h2>{group}</h2>
+        <div>{services.filter(s=>s.group===i).map(s=>
+          <article>
+            <h3><a href={s.path}>{s.name}<span aria-hidden="true"> →</span></a></h3>
+            <p>{s.summary}</p>
+          </article>
+        )}</div>
+      </section>
+    )}
+    <section class="rg-project-start">
+      <div><h2>Where should we start?</h2><p>Tell us what’s happening and when you need to make a decision. You can leave the service open.</p></div>
+      <a class="rg-primary" href="/contact">Discuss your priorities</a>
+    </section>
+  </main>
+</Layout>

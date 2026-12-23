@@ -1,17 +1,19 @@
 import type { APIRoute } from 'astro';
 
+import {pages as catalog} from '../data/catalog';
 const pages = [
-  { route: '/websites', modified: '2026-12-13', images: [] },
+  ...catalog.filter(p=>p.path!=='/websites').map(p=>({route:p.path, modified:'2026-12-23', images:[]})),
+  { route: '/websites', modified: '2026-12-23', images: [] },
   { route: '/msp-cost-calculator', modified: '2026-12-13', images: [] },
   { route: '/msp-renewal-kit', modified: '2026-12-13', images: ['msp-example.webp'] },
   { route: '/msp-renewal-guide', modified: '2026-12-12', images: [] },
 
-  { route: '/', modified: '2026-12-12', images: ['profile-pic-tim-gabaree-900x1200.webp'] },
+  { route: '/', modified: '2026-12-23', images: ['profile-pic-tim-gabaree-900x1200.webp'] },
   { route: '/about', modified: '2026-12-12', images: [] },
-  { route: '/contact', modified: '2026-12-12', images: [] },
+  { route: '/contact', modified: '2026-12-23', images: [] },
   { route: '/privacy', modified: '2026-12-12', images: [] },
   {
-    route: '/sitemap', modified: '2026-12-12',
+    route: '/sitemap', modified: '2026-12-23',
     images: [
       'rgesolutions-logo-1200x1200-transparent.webp', 'rgesolutions-og-descriptive-1200x630.webp',
       'signal-engineering-clarity-822x500.webp', 'signal-cloud-and-infrastructure-400x400.webp',
