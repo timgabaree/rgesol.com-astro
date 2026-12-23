@@ -10,6 +10,18 @@ RGE Solutions LLC, also known as Really Good Engineering Solutions, is led by Ti
 - [How we work](https://rgesol.com/how-we-work) explains five engagement options.
 - [Start with one decision](https://rgesol.com/#approach) describes a focused program or spending review and a short written brief covering findings, options, tradeoffs, and the recommended first step.
 
+- [Business Transformation](https://rgesol.com/services/business-transformation) Build the organization your next stage of growth requires.
+- [Operational Excellence](https://rgesol.com/services/operational-excellence) Serve more customers without making every order harder to deliver.
+- [Program and Project Recovery](https://rgesol.com/services/program-recovery) Give customers a delivery date they can count on.
+- [Cost Optimization](https://rgesol.com/services/cost-optimization) Find savings you can verify without weakening service.
+- [Technology Strategy and Modernization](https://rgesol.com/services/technology-strategy) Choose technology investments that help the business grow.
+- [AI and Automation](https://rgesol.com/services/ai-automation) Decide where automation earns its keep.
+- [IT Service and Vendor Optimization](https://rgesol.com/services/it-vendor-optimization) Know what you’re buying before you renew IT support.
+- [Mergers, Acquisitions and Integration](https://rgesol.com/services/mergers-acquisitions) Keep customers served while two businesses come together.
+- [Private Equity and Portfolio Operations](https://rgesol.com/services/portfolio-operations) Turn the investment thesis into operating decisions.
+- [Product and Service Development](https://rgesol.com/services/product-development) Improve the product to win and keep customers.
+- [Fractional and Interim Executive Leadership](https://rgesol.com/services/executive-leadership) Give your team experienced leadership through a transition.
+
 ## Website development and IT tools
 
 - [Websites and online presence](https://rgesol.com/websites) covers AI-assisted prototyping, human review, search visibility, launch and measurement.

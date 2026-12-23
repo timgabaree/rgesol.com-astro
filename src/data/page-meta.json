@@ -24,7 +24,7 @@
     "bodyClass": "site-body thank-you-body"
   },
   "sitemap": {
-    "head": "<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Sitemap | RGE Solutions</title><meta name=\"description\" content=\"RGE Solutions pages, contact information, and image gallery.\"><meta name=\"robots\" content=\"index, follow\"><link rel=\"canonical\" href=\"https://rgesol.com/sitemap\"><link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"stylesheet\" href=\"/css/style.css\">",
+    "head": "<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Sitemap | RGE Solutions</title><meta name=\"description\" content=\"RGE Solutions pages, contact information, and image gallery.\"><meta name=\"robots\" content=\"index, follow\"><link rel=\"canonical\" href=\"https://rgesol.com/sitemap\"><link rel=\"icon\" href=\"/favicon.ico\"><link rel=\"stylesheet\" href=\"/css/style.css\"><meta property=\"og:title\" content=\"Sitemap | RGE Solutions\"><meta property=\"og:description\" content=\"RGE Solutions pages, contact information, and image gallery.\"><meta property=\"og:url\" content=\"https://rgesol.com/sitemap\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:image\" content=\"https://rgesol.com/media/rgesolutions-og-descriptive-1200x630.webp\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"CollectionPage\", \"name\": \"Sitemap | RGE Solutions\", \"url\": \"https://rgesol.com/sitemap\"}</script>",
     "bodyClass": "site-body sitemap-body"
   },
   "websites": {
