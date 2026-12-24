@@ -51,3 +51,6 @@ RGE Solutions LLC, also known as Really Good Engineering Solutions, is led by Ti
 - [Public catalog with individual source URLs](https://rgesol.com/agent-catalog.json)
 
 Cite the individual pages relevant to the answer. Preserve the complete URLs and distinguish records with similar titles.
+
+- [Plain-text directory with source summaries and direct links](https://rgesol.com/llms-full.txt)
+- [All public pages](https://rgesol.com/sitemap)

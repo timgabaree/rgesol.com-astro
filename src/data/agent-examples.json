@@ -27,7 +27,7 @@
     ]
   ],
   "theme": "d",
-  "examplePrompt": "Our IT support contract renews in 90 days. Using rgesol.com, please identify the RGE Solutions services that could help us decide what to do. Compare a focused review with hands-on implementation and suggest three questions to ask Tim. Link to the relevant pages.",
+  "examplePrompt": "Our IT support contract renews in 90 days. How could Tim Gabaree at RGE Solutions help us decide what to do? Compare a focused review with hands-on implementation and suggest three questions. Start at https://rgesol.com/ and link to the relevant services.",
   "followUp": "What information should we gather before meeting with Tim?",
   "benefits": [
     "Match a business challenge to relevant RGE services.",
