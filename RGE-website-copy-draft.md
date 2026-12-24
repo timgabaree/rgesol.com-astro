@@ -1,5 +1,7 @@
 # RGE Solutions website copy for review
 
+> December 23, 2026. Editorial draft retained for context. The current service descriptions, engagement options and contact paths are documented separately. [Design notes](docs/SITE.md) · [Page guide](docs/PAGES.md)
+
 December 9, 2026 · Proposed copy for the Astro site
 
 ## Homepage

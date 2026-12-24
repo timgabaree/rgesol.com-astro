@@ -1,5 +1,7 @@
 # Migration and launch status — 2026-10-28
 
+> December 23, 2026. Historical migration record. The current site includes the service catalog, inquiry guide, renewal tools and assistant access. [Design notes](docs/SITE.md) · [Page guide](docs/PAGES.md)
+
 Account, deployment, and email-event identifiers, origin addresses, and machine-specific paths are shown as placeholders where applicable. Use your own configuration and backup records for actual values; placeholders are not deployable values.
 
 ## Current state

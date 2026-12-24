@@ -1,8 +1,14 @@
-# RGE Solutions — Astro
+# RGE Solutions
 
-Business website presenting technology consulting, leadership, and operational improvement services, with an About page and contact form.
+A support contract renews in 90 days. A client has three questions. What does the current agreement buy? Who will check the alternatives? Who will carry out the decision? The site connects a specific problem to evidence, a working example and a conversation with the person who would do the work.
 
-Live site: [rgesol.com](https://rgesol.com/).
+The site helps an organization identify a business problem, compare ways to engage RGE and start one conversation with Tim. Twelve service pages separate what the client needs from how long or how intensively RGE should help.
+
+[Visit the website](https://rgesol.com/) · [Browse all 23 public pages](docs/PAGES.md) · [Read the engineering notes](docs/SITE.md) · [Release checklist](WEBSITE-WORKFLOW/00-START-HERE.md)
+
+## What we verified
+
+On December 23, 2026, we checked every canonical page against the live XML sitemap. All 23 returned the expected HTML and canonical URL. We also checked the plain-text and JSON versions and exercised all 6 read-only assistant tools. The [assistant guide](https://rgesol.com/assistant-tools) lets visitors try a question without installing a connector.
 
 ## How it is built
 
