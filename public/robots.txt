@@ -1,3 +1,15 @@
+# Google combines matching groups and favors Allow for equal paths.
+# Keep endpoint exclusions explicit because wildcard groups do not carry over.
+User-agent: Google-Extended
+Allow: /
+Disallow: /thank-you
+Disallow: /contact-token
+Disallow: /contact-submit
+Disallow: /contact-conversion
+Disallow: /msp-order
+Disallow: /msp-paypal-
+Disallow: /msp-checkout
+
 User-agent: *
 Allow: /
 Disallow: /thank-you
