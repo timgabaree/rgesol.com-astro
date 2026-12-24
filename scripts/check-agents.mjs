@@ -20,9 +20,12 @@ export async function checkDiscovery(){
     assert.equal(req.url,catalog.origin+'/agent-catalog.json');
     return new Response(raw);
   }};
-  const request=path=>agents(new Request(catalog.origin+path),assets,false);
-  const paths=['/.well-known/api-catalog','/agent-tools.json'];
+  const request=path=>agents(new Request(catalog.origin+path),assets,false,{limit:async()=>({success:true})});
+  const paths=['/.well-known/api-catalog','/agent-tools.json','/.well-known/agent-card.json'];
   const description=await (await request(paths[0])).json();
+  const card=await (await request(paths[2])).json();
+  assert.equal(description.linkset[1]['service-desc'][0].href,catalog.origin+paths[2]);
+  assert.equal(card.supportedInterfaces[0].url,catalog.origin+'/a2a');
   const manifest=await (await request(paths[1])).json();
   assert.equal(description.linkset[0].anchor,catalog.origin+'/mcp');
   assert.equal(description.linkset[0]['service-desc'][0].href,catalog.origin+paths[1]);

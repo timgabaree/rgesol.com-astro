@@ -4,6 +4,7 @@ import { persistMailIssue } from './monitoring.ts';
 export interface Env {
   GEO_DB?: GeoBindings["GEO_DB"];
   ASSETS: Fetcher;
+  A2A_LIMIT?: RateLimit;
   DELIVERY_STATUS?: DurableObjectNamespace;
   CONTACT_STATE: DurableObjectNamespace;
   ENVIRONMENT: 'local' | 'staging' | 'production';

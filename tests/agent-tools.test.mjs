@@ -25,7 +25,7 @@ test('catalog exposes only supported public entries, human-reviewed drafts and v
     for(const row of catalog.records)assert.equal(call('get_source',{record:row.id}).title,row.title);
   }
 });
-test('public discovery is read only, same-origin and excludes local A2A on deployed sites',async()=>{
+test('public discovery is read only, same-origin and requires a production limiter for public A2A',async()=>{
   const run=(path,init)=>agents(new Request(origin+path,init),assets,false);
   assert.equal(await run('/.well-known/agent-card.json'),undefined);
   assert.equal(await run('/a2a/message:send'),undefined);
@@ -47,7 +47,7 @@ test('WebMCP registers matching browser tools and returns structured results',as
   assert.equal((await available[0].execute({})).items.length,12);
   assert((await available[1].execute({id:'unknown'})).error);
 });
-test('RGE A2A stays on loopback and returns only a service suggestion',async()=>{
+test('RGE local A2A stays on loopback and returns only a service suggestion',async()=>{
   const base='http://127.0.0.1:8821';
   const card=await (await agents(new Request(base+'/.well-known/agent-card.json'),assets,true)).json();
   const api=card.supportedInterfaces[0];

@@ -15,6 +15,7 @@
     "site:login": "node WEBSITE-WORKFLOW/workflow.mjs login",
     "check": "astro check && tsc -p worker/tsconfig.json",
     "dev": "astro dev",
+    "preview:a2a": "npm run build && wrangler dev --local --ip 127.0.0.1 --port 8922 --inspector-port 9852 --var ENVIRONMENT:local --var CONTACT_MODE:dry-run",
     "build": "astro build && node scripts/prepare-cloudflare.mjs && node scripts/render-sources.mjs",
     "build:staging": "PUBLIC_SITE_ENV=staging npm run build",
     "build:production": "PUBLIC_SITE_ENV=production npm run build",

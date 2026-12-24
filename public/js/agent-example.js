@@ -148,21 +148,3 @@ byId('agent-check').onclick=async()=>{
     proof.textContent='Connected to '+info.serverInfo.name+' · '+tools.length+' tools\n'+tools.map(t=>t.name).join('  ·  ');
   }catch{proof.textContent='Connection check failed. Try again later.';}
 };
-if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
-  const button=byId('a2a-check');
-  button.hidden=false;
-  button.onclick=async()=>{
-    try{
-      const card=await (await fetch('/.well-known/agent-card.json')).json();
-      const endpoint=card.supportedInterfaces[0];
-      if(endpoint.url!==location.origin+'/a2a')throw Error();
-      const text='Our project is behind schedule. Where should we begin?';
-      const res=await fetch(endpoint.url+'/message:send',{method:'POST',
-        headers:{'Content-Type':'application/json','A2A-Version':endpoint.protocolVersion},
-        body:JSON.stringify({message:{messageId:crypto.randomUUID(),role:'ROLE_USER',parts:[{text}]}})});
-      const answer=await res.json();
-      proof.textContent='Example request · '+text+'\n\n'+card.name+'\n'+answer.message.parts[0].text;
-    }catch{proof.textContent='Local collaboration pilot unavailable.';}
-  };
-}
-

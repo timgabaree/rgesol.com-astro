@@ -112,7 +112,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   const blocked = await authorize(request, env);
   if (blocked) return blocked;
   const url = new URL(request.url);
-  const agentResponse=await agents(request, env.ASSETS, env.ENVIRONMENT==='local');
+  const agentResponse=await agents(request, env.ASSETS, env.ENVIRONMENT==='local', env.ENVIRONMENT==='production' ? env.A2A_LIMIT : undefined);
   if(agentResponse) return agentResponse;
   let path: string;
   try { path = decodeURIComponent(url.pathname); }

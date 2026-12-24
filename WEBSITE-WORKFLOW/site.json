@@ -27,7 +27,7 @@
       "test:integration"
     ]
   ],
-  "liveChecks": [],
+  "liveChecks": [["scripts/verify-a2a.mjs"]],
   "livePages": [
     "/",
     "/about",

@@ -1,12 +1,12 @@
 import { McpServer, createMcpHandler, fromJsonSchema } from '@modelcontextprotocol/server';
 import { toolsFor } from '../public/js/agent-tools.js';
-import {pilot} from './a2a-local.ts';
+import {pilot} from './a2a.ts';
 const name='rge-solutions';
 const catalogPath='/agent-catalog.json';
 const discovery='/.well-known/api-catalog';
 const offer={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 
-export async function agents(request:Request, assets:Fetcher, local:boolean):Promise<Response|undefined>{
+export async function agents(request:Request, assets:Fetcher, local:boolean, limit?:RateLimit):Promise<Response|undefined>{
   const {origin,pathname}=new URL(request.url);
   const catalogUrl=origin+catalogPath;
   const load=async()=>{
@@ -19,7 +19,10 @@ export async function agents(request:Request, assets:Fetcher, local:boolean):Pro
     const body={linkset:[{anchor:origin+'/mcp',
       'service-desc':[{href:origin+'/agent-tools.json',type:'application/json'}],
       'service-doc':[{href:origin+'/assistant-tools',type:'text/html'}],
-      describedby:[{href:catalogUrl,type:'application/json'}]}]};
+      describedby:[{href:catalogUrl,type:'application/json'}]},
+      ...(limit && origin==='https://rgesol.com' ? [{anchor:origin+'/a2a',
+        'service-desc':[{href:origin+'/.well-known/agent-card.json',type:'application/json'}],
+        'service-doc':[{href:origin+'/assistant-tools#engagement-pilot',type:'text/html'}]}] : [])]};
     return new Response(request.method==='HEAD'?null:JSON.stringify(body),{headers:{'Content-Type':'application/linkset+json','Cache-Control':'public, max-age=300'}});
   }
   if(pathname==='/agent-tools.json'){
@@ -27,7 +30,9 @@ export async function agents(request:Request, assets:Fetcher, local:boolean):Pro
     const tools=toolsFor(await load()).map(({name,description,inputSchema})=>({name,description,inputSchema,annotations:offer}));
     return new Response(request.method==='HEAD'?null:JSON.stringify({name,transport:'streamable-http',endpoint:origin+'/mcp',catalog:catalogUrl,tools}),{headers:{'Content-Type':'application/json'}});
   }
-  if(local){const answer=await pilot(request,load);if(answer)return answer;}
+  if (pathname === '/.well-known/agent-card.json' || pathname === '/a2a/message:send') {
+    return pilot(request,load,local,limit);
+  }
   if(pathname!=='/mcp') return;
   if(request.method!=='POST') return new Response(null,{status:405,headers:{Allow:'POST'}});
   const source=request.headers.get('Origin');

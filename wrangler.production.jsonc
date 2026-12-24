@@ -30,6 +30,7 @@
     "CONTACT_PROBE_ENABLED": "true",
     "CONTACT_PROBE_PILOT_DAY": "2026-12-13"
   },
+  "ratelimits": [{ "name": "A2A_LIMIT", "namespace_id": "260124", "simple": { "limit": 30, "period": 60 } }],
   "kv_namespaces": [
     {
       "binding": "MSP_STORE",

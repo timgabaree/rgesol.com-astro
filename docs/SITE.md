@@ -12,7 +12,17 @@ The inquiry guide suggests relevant services and prepares a starting point for t
 
 A lower monthly quote can exclude the after-hours coverage a client actually uses. Compare equivalent coverage and transition costs first. A focused review should give the buyer questions and a recommendation. An implementation engagement needs an owner for the handover and a way to check service after the change. The [renewal guide](https://rgesol.com/msp-renewal-guide) and [calculator](https://rgesol.com/msp-cost-calculator) let a visitor examine that distinction before making contact.
 
-**Implementation.** Trace a catalog entry from [service data](../src/data/services.json) through the [detail template](../src/pages/services/%5Bslug%5D.astro) and [guide logic](../public/js/guide.js). Test a vendor renewal against the recommendations and check that the visitor can still choose a different topic. The [A2A pilot](../worker/a2a-local.ts) accepts one text part on loopback, calls the same service matcher and returns links. It has no production endpoint, task queue or callback. A public handoff would require a separate decision about identity, authorization, retention and human review.
+**Implementation.** Trace a catalog entry from [service data](../src/data/services.json) through the [detail template](../src/pages/services/%5Bslug%5D.astro) and [guide logic](../public/js/guide.js). Test a vendor renewal against the recommendations and check that the visitor can still choose a different topic.
+
+### Trying a proposed engagement
+
+A client facing a contract renewal can describe the decision in one sentence. The [planner](../src/components/EngagementPilot.astro) shows what RGE could help deliver and asks a question to narrow the work. The client can edit the inquiry and decide whether to copy it into the contact form. No inquiry goes out automatically.
+
+Run `npm run preview:a2a` and open [the local guide](http://127.0.0.1:8922/assistant-tools#engagement-pilot). Use sample data. Expand the technical view to see the request and response, including the original text. Contact runs in dry-run mode.
+
+The [browser client](../src/components/engagement-pilot.js) reads `/.well-known/agent-card.json` and sends one text part to `POST /a2a/message:send` over HTTP+JSON. The [Worker](../worker/a2a.ts) uses the existing catalog matcher to keep suggestions consistent with the inquiry guide. It returns up to two options and marks the result for human review. The rules require no paid model. A missed match calls for more detail.
+
+Run `npm run site:check` for the [contract tests](../tests/a2a-pilot.test.mjs) and production dry run. The [public pilot](https://rgesol.com/assistant-tools#engagement-pilot) accepts anonymous read-only requests on canonical HTTPS. The browser sends the example to RGE, while edits stay in the browser. The handler stores no message and has no task queue, callbacks or mail access. Cloudflare limits submissions to 30 per minute per client IP per edge location. A missing limiter disables the public routes. Use only generic examples. Verify the agent card, test all 12 catalog matches and check that each draft requires human review after release.
 
 ## How it works
 
