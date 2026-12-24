@@ -54,3 +54,8 @@ Cite the individual pages relevant to the answer. Preserve the complete URLs and
 
 - [Plain-text directory with source summaries and direct links](https://rgesol.com/llms-full.txt)
 - [All public pages](https://rgesol.com/sitemap)
+
+## Public page formats
+
+- [Plain text directory](https://rgesol.com/text/index.txt)
+- [Page data directory](https://rgesol.com/sources/index.json)

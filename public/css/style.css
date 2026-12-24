@@ -2398,3 +2398,16 @@ textarea:focus-visible {
 .sitemap-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; margin:24px 0; }
 .sitemap-gallery a { display:grid; gap:8px; }
 .sitemap-gallery img { width:100%; height:180px; object-fit:contain; }
+
+[data-source-formats] {
+  display: block;
+  text-align: center;
+  font-size: .875rem;
+  line-height: 1.6;
+  padding: 1rem;
+  clear: both;
+  grid-column: 1 / -1;
+  color: #304960;
+  background: #f5f7f8;
+}
+[data-source-formats] a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
