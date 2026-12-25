@@ -64,5 +64,5 @@ for(const match of vcard.matchAll(/^(?:URL|PHOTO[^:]*):(https:\/\/rgesol\.com[^\
  const url=new URL(match[1]);if(!['','/'].includes(url.pathname))assert.ok((await stat(new URL(url.pathname.slice(1),root))).isFile());checks++;
 }
 const robots=await readFile(new URL('robots.txt',root),'utf8');
-assert.match(robots,/Sitemap: https:\/\/rgesol.com\/sitemap.xml/);assert.doesNotMatch(robots,/Disallow: \/\s*$/m);checks++;
+assert.match(robots,/Sitemap: https:\/\/rgesol.com\/sitemap.xml/);assert.match(robots,/User-agent: \*\s+Allow: \//);checks++;
 console.log(`${checks} production page, link, asset, schema, sitemap and download checks passed.`);
